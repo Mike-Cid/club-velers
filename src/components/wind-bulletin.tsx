@@ -88,7 +88,7 @@ export function WindBulletin({ lang, initial, now, t, moreInfoHref }: Props) {
         </div>
         <WindDial
           degrees={wind?.degrees ?? null}
-          speedLabel={wind ? number(wind.metresPerSecond) : "—"}
+          speedLabel={wind ? wind.metresPerSecond.toFixed(1) : "—"} // always a decimal point on the dial, in every language
           label={wind ? format(t.dialLabel, { deg: wind.degrees, ms: number(wind.metresPerSecond) }) : t.verdictUnknown}
           cardinals={t.cardinalsShort}
         />
