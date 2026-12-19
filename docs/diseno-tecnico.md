@@ -93,7 +93,7 @@ En desarrollo, lo que suben los socios va al bucket R2 real. No se ve en local h
 
 - `scripts/media/process.mjs` genera las variantes en `media-out/`, `scripts/media/seed.mjs` genera `drizzle/seed.sql` y `scripts/media/upload.mjs` sube los archivos a R2. Si un objeto ya existe, se lo salta.
 - Hecho el 19/12/2026: 1.431 objetos (3,96 GB) en el bucket `imagenes`, sin fallos. Los originales llevan `Content-Disposition: attachment`, así que el botón de descarga baja el archivo con su nombre original.
-- El CORS del bucket permite `PUT` desde `http://localhost:3001` y desde `clubvelerscollserola.org` (con y sin `www`). Falta añadir la dirección de Render. Si cambia el dominio, hay que actualizarlo con `wrangler r2 bucket cors set imagenes --file <cors.json>`.
+- El CORS del bucket permite `PUT` desde `http://localhost:3001` y desde `clubvelerscollserola.org` (con y sin `www`) y desde `https://club-velers.onrender.com`. Si cambia el dominio, hay que actualizarlo con `wrangler r2 bucket cors set imagenes --file <cors.json>`.
 - Los vídeos que suben los socios no se recodifican: se reproducen desde el archivo original.
 
 ## Despliegue en Render
@@ -103,4 +103,4 @@ En desarrollo, lo que suben los socios va al bucket R2 real. No se ve en local h
 - **Fotos:** se sirven desde la dirección pública `r2.dev` del bucket, activada el 19/12/2026. Cloudflare la limita en peticiones; cuando el dominio esté en Cloudflare, conviene conectar `media.clubvelerscollserola.org` y cambiar `MEDIA_BASE_URL`.
 - **Base de datos:** el 19/12/2026 se copió a Turso la base local completa (cuentas, galerías, fotos y vídeos; sin sesiones).
 - **Cache Components desactivado:** se quitó al probar Cloudflare Workers, donde OpenNext todavía no lo soporta. La previsión de viento se cachea con `fetch(..., { next: { revalidate: 3600 } })`. Los archivos de Cloudflare (`wrangler.jsonc`, `open-next.config.ts`, `npm run deploy`) siguen en el repositorio por si se vuelve a Workers.
-- **Pendiente:** añadir la dirección de Render al CORS del bucket, y rotar las claves de R2, el token de Cloudflare y el de Turso, que pasaron por el chat.
+- **Pendiente:** rotar las claves de R2, el token de Cloudflare y el de Turso, que pasaron por el chat.
