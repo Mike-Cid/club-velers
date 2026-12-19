@@ -8,13 +8,14 @@ import type { WindReading } from "@/lib/wind";
 const REFRESH_MS = 60_000;
 
 let current: WindReading | null | undefined;
+let updatedAt = 0;
 const listeners = new Set<() => void>();
 let timer: ReturnType<typeof setInterval> | undefined;
 
 function publish(reading: WindReading | null) {
   current = reading;
+  updatedAt = Date.now();
   if (reading) {
-    document.documentElement.dataset.bft = reading.band;
     try { localStorage.setItem(THEME_STORAGE_KEY, reading.band); } catch {}
   }
   listeners.forEach((listener) => listener());
@@ -32,7 +33,8 @@ async function refresh() {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   if (!timer) {
-    if (current === undefined) refresh();
+    // The poller restarts whenever the whole page remounts (a language switch): catch up if the reading is old.
+    if (Date.now() - updatedAt >= REFRESH_MS) refresh();
     timer = setInterval(refresh, REFRESH_MS);
   }
   return () => {
