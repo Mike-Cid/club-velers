@@ -14,8 +14,10 @@ import { AuthForms, LogoutButton } from "@/components/members/auth-forms";
 import { UploadForm } from "@/components/members/upload-form";
 import { UploadsGrid } from "@/components/members/uploads-grid";
 import { ConfirmButton } from "@/components/members/confirm-button";
+import { CalendarEventForm } from "@/components/members/calendar-event-form";
+import { formatEventDate, loadEvents, localized } from "@/lib/calendar";
 import { deleteGallery } from "./actions";
-import { approveUser, deleteUser, makeAdmin } from "./admin/actions";
+import { approveUser, deleteCalendarEvent, deleteUser, makeAdmin, saveCalendarEvent } from "./admin/actions";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/socis">): Promise<Metadata> {
   const { lang } = await params;
@@ -149,8 +151,36 @@ async function UserTable({ lang, dict, me }: { lang: Locale; dict: Dictionary; m
   );
 }
 
+/** Admins only: add an event, or open any of them to edit it. */
+async function CalendarAdmin({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const t = dict.members;
+  const events = await loadEvents();
+  return (
+    <>
+      <details className="event-new">
+        <summary className="btn">+ {t.calNew}</summary>
+        <CalendarEventForm action={saveCalendarEvent.bind(null, null)} dict={dict} />
+      </details>
+      <ul className="admin-list">
+        {events.map((e) => (
+          <li key={e.id}>
+            <details className="event-edit">
+              <summary>
+                <b>{formatEventDate(e, dict.calendar.months, dict.calendar.monthsLong) || dict.calendar.toBeDefined}</b> · {localized(e.title, lang)}
+              </summary>
+              <CalendarEventForm action={saveCalendarEvent.bind(null, e.id)} event={e} dict={dict} />
+            </details>
+            <ConfirmButton label={t.delete} confirmLabel={t.confirmDelete} onConfirm={deleteCalendarEvent.bind(null, e.id)} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 // A Map, not an object literal: "?vista=constructor" must not find anything.
-const VIEWS = new Map<string, "galleries" | "users">([["galeries", "galleries"], ["usuaris", "users"]]);
+const ADMIN_VIEWS = new Set(["users", "calendar"]);
+const VIEWS = new Map<string, "galleries" | "users" | "calendar">([["galeries", "galleries"], ["usuaris", "users"], ["calendari", "calendar"]]);
 
 async function Members({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/socis">["searchParams"] }) {
   const t = dict.members;
@@ -158,14 +188,19 @@ async function Members({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
   if (!user) return <AuthForms t={t} />;
   const isAdmin = user.role === "admin";
   const requested = VIEWS.get(String((await searchParams).vista)) ?? "upload";
-  const view = requested === "users" && !isAdmin ? "upload" : requested;
+  const view = ADMIN_VIEWS.has(requested) && !isAdmin ? "upload" : requested;
   const newUsers = isAdmin ? await (await getDb()).$count(userTable, eq(userTable.role, "pending")) : 0;
   const newUsersLabel = newUsers === 1 ? t.newOne : format(t.newMany, { n: newUsers });
   const usersLabel = newUsers === 0 ? t.users : `${t.users} · ${newUsersLabel}`;
   const tabs = [
     { key: "upload", href: `/${lang}/socis`, label: t.uploadTitle },
     { key: "galleries", href: `/${lang}/socis?vista=galeries`, label: dict.galleries.title },
-    ...(isAdmin ? [{ key: "users", href: `/${lang}/socis?vista=usuaris`, label: usersLabel }] : []),
+    ...(isAdmin
+      ? [
+          { key: "users", href: `/${lang}/socis?vista=usuaris`, label: usersLabel },
+          { key: "calendar", href: `/${lang}/socis?vista=calendari`, label: dict.nav.calendar },
+        ]
+      : []),
   ];
   const galleries = user.role === "pending" ? [] : await galleriesWithCounts();
   const latest = galleries.reduce<(typeof galleries)[number] | undefined>(
@@ -193,6 +228,8 @@ async function Members({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
           </nav>
           {view === "users" ? (
             <UserTable lang={lang} dict={dict} me={user} />
+          ) : view === "calendar" ? (
+            <CalendarAdmin lang={lang} dict={dict} />
           ) : view === "galleries" ? (
             <GalleryList lang={lang} dict={dict} user={user} galleries={galleries} />
           ) : (

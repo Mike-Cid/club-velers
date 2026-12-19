@@ -2,7 +2,8 @@
 
 import { eq } from "drizzle-orm";
 import { refresh } from "next/cache";
-import { contactMessage, media, user, youtubeVideo } from "@/db/schema";
+import { calendarEvent, contactMessage, media, user, youtubeVideo } from "@/db/schema";
+import { locales, type Locale } from "@/i18n/config";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 
@@ -26,3 +27,41 @@ export async function deleteUser(id: string) {
   await (await getDb()).delete(user).where(eq(user.id, id));
   refresh();
 }
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME = /^\d{2}:\d{2}$/;
+const KINDS = ["contest", "meeting", "inclusion"] as const;
+
+/** Reads the event form; null when something required is missing or a date is malformed. */
+function parseEvent(form: FormData) {
+  const field = (name: string) => String(form.get(name) ?? "").trim();
+  const texts = (prefix: string) => Object.fromEntries(locales.map((l) => [l, field(`${prefix}-${l}`)])) as Record<Locale, string>;
+  const [start, end, time, month] = [field("start"), field("end"), field("time"), Number(field("month"))];
+  const kind = KINDS.find((k) => k === field("kind"));
+  const title = texts("title");
+  const detail = texts("detail");
+  const valid = kind && title.ca && (!start || DATE.test(start)) && (!end || (start && DATE.test(end) && end >= start)) && (!time || TIME.test(time));
+  if (!valid) return null;
+  return {
+    kind,
+    start: start || null,
+    end: end && end !== start ? end : null,
+    month: !start && month >= 1 && month <= 12 ? month : null,
+    time: time || null,
+    place: field("place") || null,
+    title,
+    detail: Object.values(detail).some(Boolean) ? detail : null,
+  };
+}
+
+/** Creates the event when id is null, otherwise replaces its fields. Returns an error flag for the form. */
+export async function saveCalendarEvent(id: string | null, _state: { error: boolean } | null, form: FormData) {
+  const values = parseEvent(form);
+  if (!values) return { error: true };
+  await asAdmin((db) =>
+    id ? db.update(calendarEvent).set(values).where(eq(calendarEvent.id, id)) : db.insert(calendarEvent).values({ id: crypto.randomUUID(), ...values }),
+  );
+  return { error: false };
+}
+
+export const deleteCalendarEvent = async (id: string) => asAdmin((db) => db.delete(calendarEvent).where(eq(calendarEvent.id, id)));

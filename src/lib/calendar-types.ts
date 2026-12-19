@@ -14,8 +14,8 @@ export type CalendarEvent = {
   detail: Localized | null;
 };
 
+/** Season and regular activities; the dated events live in the database (calendar_event). */
 export type Calendar = {
   season: number;
-  events: CalendarEvent[];
   recurring: { id: string; title: Localized; detail: Localized }[];
 };

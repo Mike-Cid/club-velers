@@ -388,3 +388,11 @@ ul.admin-media { list-style: none; padding: 0; }
 .embed-timeline-only { position: relative; }
 .embed-timeline-only .embed { display: block; }
 .embed-timeline-only::after { content: ""; position: absolute; inset: 0 0 72px; }
+
+/* calendar admin */
+.event-new { margin-bottom: 24px; }
+.event-new > summary, .event-edit > summary { cursor: pointer; list-style: none; }
+.event-new > summary::-webkit-details-marker, .event-edit > summary::-webkit-details-marker { display: none; }
+.event-edit { flex: 1; min-width: 0; }
+.event-form { display: grid; gap: 4px 16px; margin-top: 16px; }
+.event-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 16px; align-items: end; }

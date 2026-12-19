@@ -20,7 +20,7 @@ const pages = Object.fromEntries(
 );
 const calendar = existsSync("content/calendar.json")
   ? JSON.parse(readFileSync("content/calendar.json", "utf8"))
-  : { season: new Date().getFullYear(), events: [], recurring: [] };
+  : { season: new Date().getFullYear(), recurring: [] };
 
 const youtube = existsSync("content/youtube.json") ? JSON.parse(readFileSync("content/youtube.json", "utf8")) : {};
 

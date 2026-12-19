@@ -1,4 +1,7 @@
 import type { Locale } from "@/i18n/config";
+import { calendar } from "@/generated/content";
+import { calendarEvent } from "@/db/schema";
+import { getDb } from "./db";
 import type { CalendarEvent } from "./calendar-types";
 
 /** Month index (0–11) of an event, from its start date or its loose month. */
@@ -34,3 +37,6 @@ export const sortEvents = (events: CalendarEvent[], season: number) => {
 export const todayInBarcelona = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
 
 export const localized = (value: Record<Locale, string>, lang: Locale) => value[lang] || value.ca;
+
+/** Every calendar event, in chronological order. */
+export const loadEvents = async () => sortEvents(await (await getDb()).select().from(calendarEvent), calendar.season);

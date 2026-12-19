@@ -3,7 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { format, type Dictionary } from "@/i18n/dictionaries";
 import { calendar } from "@/generated/content";
 import type { CalendarEvent } from "@/lib/calendar-types";
-import { isPast, localized, sortEvents, todayInBarcelona } from "@/lib/calendar";
+import { isPast, loadEvents, localized, todayInBarcelona } from "@/lib/calendar";
 
 const SHOWN = 3;
 const DAY = 86_400_000;
@@ -32,7 +32,7 @@ export async function Season({ lang, dict }: { lang: Locale; dict: Dictionary })
   const today = todayInBarcelona();
   const t = dict.calendar;
   const { season } = calendar;
-  const events = sortEvents(calendar.events, season);
+  const events = await loadEvents();
   const dated = events.filter((e) => e.start);
   const upcoming = dated.filter((e) => !isPast(e, today));
   const shown = upcoming.length ? upcoming.slice(0, SHOWN) : dated.slice(-SHOWN);

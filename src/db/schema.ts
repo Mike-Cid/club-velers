@@ -1,4 +1,5 @@
 import { sqliteTable, text, integer, index } from "drizzle-orm/sqlite-core";
+import type { Locale } from "@/i18n/config";
 
 const timestamp = (name: string) => integer(name, { mode: "timestamp_ms" });
 
@@ -123,4 +124,18 @@ export const contactMessage = sqliteTable("contact_message", {
   message: text("message").notNull(),
   read: integer("read", { mode: "boolean" }).notNull().default(false),
   createdAt: timestamp("created_at").notNull(),
+});
+
+/** Calendar events, edited by admins in the members area. Titles and details hold one text per locale. */
+export const calendarEvent = sqliteTable("calendar_event", {
+  id: text("id").primaryKey(),
+  start: text("start"),
+  end: text("end"),
+  /** 1–12, only when the month is known but not the day. */
+  month: integer("month"),
+  time: text("time"),
+  kind: text("kind", { enum: ["contest", "meeting", "inclusion"] }).notNull(),
+  place: text("place"),
+  title: text("title", { mode: "json" }).$type<Record<Locale, string>>().notNull(),
+  detail: text("detail", { mode: "json" }).$type<Record<Locale, string>>(),
 });

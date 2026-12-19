@@ -5,7 +5,7 @@ import { loadPage } from "@/lib/page";
 import { format, getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { calendar } from "@/generated/content";
-import { formatEventDate, isPast, localized, monthOf, sortEvents, todayInBarcelona } from "@/lib/calendar";
+import { formatEventDate, isPast, loadEvents, localized, monthOf, todayInBarcelona } from "@/lib/calendar";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/calendari">): Promise<Metadata> {
   const { lang } = await params;
@@ -16,7 +16,7 @@ async function EventList({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   await connection();
   const today = todayInBarcelona();
   const t = dict.calendar;
-  const events = sortEvents(calendar.events, calendar.season);
+  const events = await loadEvents();
   const months = [...new Set(events.map(monthOf))];
   return (
     <>

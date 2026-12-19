@@ -83,7 +83,8 @@ export function GalleryViewer({ items, youtube, title, t, tg, actions }: Props) 
     <>
       <div className="justified">
         {entries.map((entry, i) => {
-          const ratio = entry.source === "youtube" ? 16 / 9 : entry.width / entry.height;
+          // Tiles stay between 3:4 and 2:1, so a vertical shot is never a sliver beside a landscape one; the viewer shows it whole.
+          const ratio = Math.min(Math.max(entry.source === "youtube" ? 16 / 9 : entry.width / entry.height, 3 / 4), 2);
           const thumb = entry.source === "youtube" ? youtubeThumb(entry.id) : entry.thumb;
           const isVideo = entry.source === "youtube" || entry.kind === "video";
           return (
