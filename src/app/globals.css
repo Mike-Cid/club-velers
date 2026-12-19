@@ -118,7 +118,7 @@ a.chip:hover, a.chip[aria-current="page"] { background: var(--ink); color: var(-
 /* Phones: the dateline takes room from the wind reading, which matters more. */
 @media (max-width: 600px) { .masthead { display: none; } }
 .bulletin { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 5vw, 64px); }
-.verdict { font-size: clamp(60px, 10vw, 140px); font-weight: 850; font-stretch: 68%; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+.verdict { font-size: clamp(60px, 10vw, 140px); font-weight: 850; font-stretch: 68%; letter-spacing: -0.035em; line-height: 0.93; text-wrap: balance; }
 .force-line { margin-top: 18px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; font-stretch: 90%; }
 .obs { margin-top: 28px; border-collapse: collapse; width: 100%; max-width: 560px; font-variant-numeric: tabular-nums; }
 .obs th { font-size: 13px; font-weight: 600; text-align: left; padding: 0 12px 6px 0; border-bottom: 1.5px solid var(--ink); }
