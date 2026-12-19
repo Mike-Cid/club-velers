@@ -6,7 +6,7 @@ import { loadPage } from "@/lib/page";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { requireRole } from "@/lib/auth";
-import { getDb } from "@/lib/cloudflare";
+import { getDb } from "@/lib/db";
 import { contactMessage, event, media, user, youtubeVideo } from "@/db/schema";
 import { mediaUrl, youtubeThumb } from "@/lib/media";
 import { approveMedia, approveUser, approveYoutube, makeAdmin, markRead, rejectUser } from "./actions";

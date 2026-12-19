@@ -1,7 +1,7 @@
 "use server";
 
 import { contactMessage } from "@/db/schema";
-import { getDb } from "@/lib/cloudflare";
+import { getDb } from "@/lib/db";
 
 export type ContactState = { status: "idle" | "sent" | "error"; invalid: string[] };
 

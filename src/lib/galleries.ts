@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { connection } from "next/server";
 import { event, media, youtubeVideo } from "@/db/schema";
-import { getDb } from "./cloudflare";
+import { getDb } from "./db";
 import { mediaUrl, youtubeThumb } from "./media";
 import { youtube } from "@/generated/content";
 

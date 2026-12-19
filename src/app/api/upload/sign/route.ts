@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { event } from "@/db/schema";
 import { requireRole } from "@/lib/auth";
-import { getDb } from "@/lib/cloudflare";
+import { getDb } from "@/lib/db";
 import { presignPut } from "@/lib/r2";
 import { extensionOf, kindOf, MAX_FILES_PER_BATCH, MAX_UPLOAD_BYTES, type SignedFile, type SignRequest } from "@/lib/upload-rules";
 

@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { refresh } from "next/cache";
 import { contactMessage, media, user, youtubeVideo } from "@/db/schema";
 import { requireRole } from "@/lib/auth";
-import { getDb } from "@/lib/cloudflare";
+import { getDb } from "@/lib/db";
 
 /** Every admin action re-checks the role: server actions are public endpoints. */
 async function asAdmin(run: (db: Awaited<ReturnType<typeof getDb>>) => Promise<unknown>) {

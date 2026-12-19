@@ -4,7 +4,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 import * as schema from "@/db/schema";
-import { getDb } from "./cloudflare";
+import { getDb } from "./db";
 
 /** Emails listed in ADMIN_EMAILS (comma separated) become admins when they register. */
 const adminEmails = () =>

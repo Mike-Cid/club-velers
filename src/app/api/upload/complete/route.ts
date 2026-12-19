@@ -1,6 +1,6 @@
 import { media } from "@/db/schema";
 import { requireRole } from "@/lib/auth";
-import { getDb } from "@/lib/cloudflare";
+import { getDb } from "@/lib/db";
 import { objectExists } from "@/lib/r2";
 import { extensionOf, kindOf, type CompleteRequest } from "@/lib/upload-rules";
 

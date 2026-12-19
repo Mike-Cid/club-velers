@@ -6,7 +6,7 @@ import { loadPage } from "@/lib/page";
 import { format, getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getCurrentUser } from "@/lib/auth";
-import { getDb } from "@/lib/cloudflare";
+import { getDb } from "@/lib/db";
 import { event, media, youtubeVideo } from "@/db/schema";
 import { sectionOf, toGalleryItem } from "@/lib/galleries";
 import { galleryLabel } from "@/lib/gallery-option";

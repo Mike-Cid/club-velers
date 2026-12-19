@@ -11,8 +11,8 @@ Sustituir la web Joomla por una web Next.js en 4 idiomas (ca por defecto, es, en
 | Tema | Decisión | Motivo |
 |---|---|---|
 | Framework | Next.js 16 (App Router, TypeScript, Cache Components) | Lo pediste; es la versión actual |
-| Hosting | Cloudflare Workers mediante `@opennextjs/cloudflare` | Lo elegiste; en la misma cuenta que R2 |
-| Base de datos | Cloudflare D1 (SQLite) con Drizzle ORM | Gratis, se integra con Workers |
+| Hosting | Render (servidor Node con `next start`) | Lo elegiste el 19/12/2026, tras probar Cloudflare Workers |
+| Base de datos | Turso (libSQL, compatible con SQLite) con Drizzle ORM | Gratis y accesible desde cualquier servidor |
 | Login | Better Auth (email y contraseña) | Las cuentas nuevas quedan pendientes hasta que un administrador las aprueba |
 | Medios | R2, bucket `imagenes`, servido desde un dominio público (`MEDIA_BASE_URL`) | La entrega es rápida y en caché, sin pasar por el Worker |
 | Idiomas | Rutas `/ca`, `/es`, `/en`, `/de` con diccionarios JSON; textos largos en Markdown | Sencillo, sin dependencias |
@@ -40,7 +40,7 @@ Los vídeos no se cargan hasta que se pulsa reproducir.
 
 - **Vídeos de YouTube:** los de la web antigua están en `content/youtube.json` y no se gestionan desde la web. Los que se añaden desde el área de socios (enlace `youtube.com/watch`, `youtu.be`, `shorts` o `embed`) se guardan en la tabla `youtube_video`, con las mismas reglas que las fotos: los de un socio quedan pendientes hasta que un administrador los aprueba.
 - **Despublicar y borrar:** una foto o un vídeo despublicado pasa al estado `hidden` y deja de verse en las galerías. Lo puede hacer quien lo subió o un administrador, desde «Les meves pujades» o desde la misma galería. Borrar (archivos de R2 incluidos) es solo para administradores.
-- **Migraciones nuevas:** `0001_gallery_creator.sql` (quién creó cada galería) y `0002_youtube_videos.sql`. En producción se aplican con el mismo `wrangler d1 migrations apply DB --remote`.
+- **Migraciones nuevas:** `0001_gallery_creator.sql` (quién creó cada galería) y `0002_youtube_videos.sql`. Se aplican con `npm run db:migrate`.
 
 ## Viento
 
@@ -69,7 +69,7 @@ El color de la web sigue la escala de Beaufort del viento en ese momento:
 | `/galeries#historiques` | Fotos históricas (sección dentro de Galerías) |
 | `/club` | Qui som y On som juntos |
 | `/tecnica` | Construcción |
-| `/contacte` | Formulario de contacto (se guarda en D1 y se lee desde el panel de administración) |
+| `/contacte` | Formulario de contacto (se guarda en la base de datos y se lee desde el panel de administración) |
 | `/legal/*` | Páginas legales |
 | `/socis` | Login y registro. Con sesión: subir fotos y vídeos y crear galerías (los socios solo con título y año); pestaña Galeries (`?vista=galeries`). Permisos: un socio despublica sus fotos y borra solo galerías suyas vacías; un administrador borra cualquier foto o galería y ve las últimas subidas de todos |
 | `/socis/admin` | Pendientes: aprobar socios y fotos, leer mensajes |
@@ -78,13 +78,13 @@ El color de la web sigue la escala de Beaufort del viento en ese momento:
 
 - Editar el calendario desde el panel de administración. Por ahora es un JSON en el repositorio.
 - Recibir por email los mensajes del formulario de contacto.
-- Dominio: el bucket R2 y el Worker necesitan que `clubvelerscollserola.org` esté en Cloudflare, o como mínimo un subdominio para los medios.
+- Dominio: apuntar `clubvelerscollserola.org` a Render y, para las fotos, conectar un subdominio al bucket R2 (requiere que el dominio esté en Cloudflare).
 
 ## Desarrollo local
 
 1. `npm install`
-2. `.env.local` con `R2_*`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (la URL del servidor de desarrollo), `MEDIA_BASE_URL=/media`, `WIND_SOURCE_URL` y `ADMIN_EMAILS` (correos separados por comas que serán administradores al registrarse).
-3. `npm run db:migrate:local && npm run db:seed:local`
+2. `.env.local` con `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `R2_*`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (la URL del servidor de desarrollo), `MEDIA_BASE_URL=/media`, `WIND_SOURCE_URL` y `ADMIN_EMAILS` (correos separados por comas que serán administradores al registrarse).
+3. Solo con una base de datos vacía: `npm run db:migrate && npm run db:seed`. Ojo: en local se usa la misma base de datos de Turso que en producción, igual que el bucket R2.
 4. `npm run dev -- -p 3001`. En local, las fotos se sirven desde `public/media`, que es un enlace a `media-out/`. Las que suben los socios van directas a R2; si un archivo no está en disco, la ruta `/media/…` redirige a R2 (solo en desarrollo). `public/.assetsignore` deja `media` fuera del paquete del Worker.
 
 En desarrollo, lo que suben los socios va al bucket R2 real. No se ve en local hasta que haya un dominio público de medios.
@@ -93,21 +93,14 @@ En desarrollo, lo que suben los socios va al bucket R2 real. No se ve en local h
 
 - `scripts/media/process.mjs` genera las variantes en `media-out/`, `scripts/media/seed.mjs` genera `drizzle/seed.sql` y `scripts/media/upload.mjs` sube los archivos a R2. Si un objeto ya existe, se lo salta.
 - Hecho el 19/12/2026: 1.431 objetos (3,96 GB) en el bucket `imagenes`, sin fallos. Los originales llevan `Content-Disposition: attachment`, así que el botón de descarga baja el archivo con su nombre original.
-- El CORS del bucket permite `PUT` desde `http://localhost:3001` y desde `clubvelerscollserola.org` (con y sin `www`). Si cambia el dominio, hay que actualizarlo con `wrangler r2 bucket cors set imagenes --file <cors.json>`.
+- El CORS del bucket permite `PUT` desde `http://localhost:3001` y desde `clubvelerscollserola.org` (con y sin `www`). Falta añadir la dirección de Render. Si cambia el dominio, hay que actualizarlo con `wrangler r2 bucket cors set imagenes --file <cors.json>`.
 - Los vídeos que suben los socios no se recodifican: se reproducen desde el archivo original.
 
-## Despliegue en Cloudflare (pendiente)
+## Despliegue en Render
 
-Estado a 19/12/2026:
-
-- **Cache Components desactivado.** OpenNext para Cloudflare todavía no lo soporta: con él activo, el Worker se colgaba en todas las peticiones (probado con `wrangler dev` sobre el build de OpenNext). Sin él, todas las páginas y los flujos de socios funcionan en el entorno de Workers. La previsión de viento se cachea con `fetch(..., { next: { revalidate: 3600 } })`.
-- **El dominio no está en Cloudflare:** sus DNS están en Nominalia y apuntan al servidor de la web Joomla. Mientras no se cambie, la web se publica en la dirección `workers.dev`, y las fotos se sirven desde la URL pública `r2.dev` del bucket (pensada para desarrollo y con límite de peticiones). Cuando el dominio pase a Cloudflare, se conecta `media.clubvelerscollserola.org` y se cambia `MEDIA_BASE_URL`.
-- **El token de `.env.local` solo tiene permisos de R2.** Para crear D1 y publicar el Worker hace falta `wrangler login` o un token con permisos de Workers Scripts, D1 y R2.
-
-1. Poner el dominio en Cloudflare y conectar `media.clubvelerscollserola.org` al bucket `imagenes` como dominio personalizado de R2. Es lo que hace públicas las fotos; `MEDIA_BASE_URL` ya apunta ahí.
-2. `wrangler d1 create club-velers-collserola` y copiar el `database_id` en `wrangler.jsonc`.
-3. `wrangler r2 bucket create club-velers-collserola-cache` (caché incremental de Next).
-4. `wrangler d1 migrations apply DB --remote` y `wrangler d1 execute DB --remote --file=drizzle/seed.sql`.
-5. Secretos: `wrangler secret put` para `BETTER_AUTH_SECRET`, `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` y `ADMIN_EMAILS`. Añadir `BETTER_AUTH_URL` como variable con la URL pública.
-6. `npm run deploy`.
-7. Rotar las claves de R2 y el token de Cloudflare que se usaron durante la migración.
+- **Servicio:** Web Service de Node conectado al repositorio. Build: `npm install && npm run build`. Start: `npm start`.
+- **Variables de entorno:** `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `BETTER_AUTH_SECRET`, `ADMIN_EMAILS`, `WIND_SOURCE_URL`, `BETTER_AUTH_URL` (la dirección pública de Render) y `MEDIA_BASE_URL=https://pub-2e731b71d1f640cdbf179b2896ec77ae.r2.dev`.
+- **Fotos:** se sirven desde la dirección pública `r2.dev` del bucket, activada el 19/12/2026. Cloudflare la limita en peticiones; cuando el dominio esté en Cloudflare, conviene conectar `media.clubvelerscollserola.org` y cambiar `MEDIA_BASE_URL`.
+- **Base de datos:** el 19/12/2026 se copió a Turso la base local completa (cuentas, galerías, fotos y vídeos; sin sesiones).
+- **Cache Components desactivado:** se quitó al probar Cloudflare Workers, donde OpenNext todavía no lo soporta. La previsión de viento se cachea con `fetch(..., { next: { revalidate: 3600 } })`. Los archivos de Cloudflare (`wrangler.jsonc`, `open-next.config.ts`, `npm run deploy`) siguen en el repositorio por si se vuelve a Workers.
+- **Pendiente:** añadir la dirección de Render al CORS del bucket, y rotar las claves de R2, el token de Cloudflare y el de Turso, que pasaron por el chat.

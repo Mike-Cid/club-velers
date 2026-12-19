@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { refresh } from "next/cache";
 import { event, media, youtubeVideo } from "@/db/schema";
 import { requireRole } from "@/lib/auth";
-import { getDb } from "@/lib/cloudflare";
+import { getDb } from "@/lib/db";
 import { deletePrefix } from "@/lib/r2";
 import type { GalleryOption } from "@/lib/gallery-option";
 
