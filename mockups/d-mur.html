@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D · Mur de galeries — Club Velers Collserola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e11;--fg:#f2efe8;--mute:#b9b4a9;--sun:#ffb81c;--tile:clamp(220px,19vw,300px)}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark;scrollbar-color:#3a3d42 var(--bg)}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--fg);font-size:17px;line-height:1.5}
+::selection{background:var(--sun);color:#111}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.pad{padding:0 clamp(18px,3.4vw,56px)}
+header{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:center;gap:26px;padding-block:20px;background:linear-gradient(rgb(12 14 17/.85),transparent)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.brand img{height:24px}
+nav.main{display:flex;gap:22px;font-weight:600;font-size:16px;margin-left:auto}
+nav.main a{text-decoration:none;color:var(--mute)}nav.main a:hover,nav.main a[aria-current]{color:var(--fg)}
+.lang{display:flex;gap:8px;font-size:14px;font-weight:700}.lang a{text-decoration:none;color:var(--mute)}.lang a[aria-current]{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:16px;padding:12px 20px;border-radius:8px;border:0;background:var(--sun);color:#16130a;text-decoration:none;cursor:pointer;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.btn.sec{background:rgb(255 255 255/.14);color:var(--fg)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+/* featured */
+.hero{position:relative;height:min(82vh,760px);min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#2a2e33 center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(12 14 17/.88),rgb(12 14 17/.2) 55%,transparent),linear-gradient(transparent 55%,var(--bg))}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;width:100%;padding-bottom:56px}
+.hero h1{font-size:clamp(56px,8vw,118px);line-height:.88;font-weight:900;letter-spacing:-.04em;max-width:10ch}
+.meta{display:flex;gap:16px;margin:16px 0 22px;color:#ddd8cc;font-weight:500}
+.today{background:rgb(12 14 17/.72);backdrop-filter:blur(14px);border:1px solid rgb(255 255 255/.14);border-radius:14px;padding:18px 20px;width:min(330px,100%)}
+.today h2{font-size:15px;font-weight:700;color:var(--mute)}
+.today .v{font-size:34px;font-weight:900;letter-spacing:-.02em;margin:4px 0 8px}
+.today dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-variant-numeric:tabular-nums;font-size:15px}
+.today dt{color:var(--mute)}
+.today p{font-size:14px;color:var(--mute);margin-top:10px}
+/* rows */
+.rows{position:relative;z-index:3;margin-top:-28px;padding-bottom:60px}
+.row{padding:14px 0 22px;transition:opacity .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.rows:has(.row:hover) .row:not(:hover),.rows:has(.row:focus-within) .row:not(:focus-within){opacity:.45}
+.row:hover,.row:focus-within{transform:translateY(-4px)}
+.row h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px;display:flex;align-items:baseline;gap:12px}
+.row h2 a{font-size:15px;font-weight:600;color:var(--mute);text-decoration:none}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(18px,3.4vw,56px);padding:10px clamp(18px,3.4vw,56px) 34px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tile{flex:none;width:var(--tile);scroll-snap-align:start;text-decoration:none;position:relative;transition:transform .45s cubic-bezier(.16,1,.3,1),z-index 0s .2s;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+.tile .ph{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#22262b center/cover}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s}
+.tile img.ok{opacity:1}
+.tile .t{display:block;font-weight:700;font-size:16px;margin-top:8px}
+.tile .m{display:block;font-size:14px;color:var(--mute);max-height:0;overflow:hidden;transition:max-height .45s}
+.tile:hover,.tile:focus-visible{transform:scale(1.07);z-index:2}
+.tile:hover .ph,.tile:focus-visible .ph{box-shadow:0 0 0 3px var(--sun),0 18px 40px -10px #000}
+.tile:hover .m,.tile:focus-visible .m{max-height:3em}
+.tile .badge{position:absolute;top:8px;left:8px;background:rgb(12 14 17/.8);border-radius:6px;padding:3px 8px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center}
+.tile .badge svg{width:13px;height:13px}
+.up .ph{display:grid;place-items:center;background:transparent;border:2px dashed var(--sun);color:var(--sun);text-align:center;font-weight:800;font-size:20px;padding:12px}
+.up .ph svg{width:34px;height:34px;display:block;margin:0 auto 8px}
+.poster .ph{display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:#1b1f24}
+.poster .d{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:.9;color:var(--sun)}
+.poster .w{font-size:14px;font-weight:600;color:#ddd8cc}
+.club{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;padding-block:72px;border-top:1px solid #23262b}
+.club p.big{font-size:clamp(26px,2.6vw,36px);font-weight:600;line-height:1.2;letter-spacing:-.015em}
+.club ul{list-style:none;padding:0}.club li{padding:12px 0;border-bottom:1px solid #23262b;color:#ddd8cc}
+footer{border-top:1px solid #23262b;padding-block:36px 56px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:15px}
+/* lightbox: progressive image + download */
+dialog{border:0;padding:0;background:transparent;color:var(--fg);max-width:none;max-height:none;width:100vw;height:100vh}
+dialog::backdrop{background:rgb(6 7 9/.94)}
+.lb{display:grid;grid-template-rows:auto 1fr auto;height:100%;padding:18px clamp(14px,3vw,40px)}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.lb .stage{position:relative;display:grid;place-items:center;overflow:hidden;margin:12px 0}
+.lb .stage img{max-width:100%;max-height:100%;object-fit:contain;grid-area:1/1;border-radius:6px}
+.lb .lq{filter:blur(18px);transform:scale(1.02);width:min(100%,1200px);aspect-ratio:4/3;object-fit:cover}
+.lb .hi{opacity:0;transition:opacity .5s}.lb .hi.ok{opacity:1}
+.lb .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#ddd8cc;font-size:15px}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.12);border:0;color:var(--fg);cursor:pointer}
+.icon-btn svg{width:20px;height:20px}
+@media (max-width:900px){nav.main{display:none}.hero .in{grid-template-columns:1fr}.club{grid-template-columns:1fr}:root{--tile:62vw}.hero{height:auto;min-height:0;padding-top:96px}.hero .in{padding-bottom:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;place-items:center;cursor:pointer;flex:none}.menu svg{width:24px;height:24px}
+@media (max-width:600px){header .lang,.margin .lang{display:none}.menu{display:grid}header,.margin .wrap{gap:10px!important}header .btn,.margin .btn{padding:8px 12px;font-size:14px;margin-left:auto;white-space:nowrap}.brand{font-size:16px!important}.brand span{display:none}}
+</style>
+</head>
+<body>
+<header class="pad">
+<a class="brand" href="#"><img src="img/logo-mark.png" alt="">Club Velers Collserola</a>
+<nav class="main" aria-label="Principal"><a href="#" aria-current="page">Inici</a><a href="#">Galeries</a><a href="#">Calendari</a><a href="#">Vent</a><a href="#">El club</a><a href="#">Tècnica</a><a href="#">Contacte</a></nav>
+<div class="lang"><a href="#" aria-current="true">CA</a><a href="#">ES</a><a href="#">EN</a><a href="#">DE</a></div>
+<a class="btn sec" href="#">Àrea de socis</a><button class="menu" aria-label="Obre el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<section class="hero">
+<img class="bg" src="img/p11.jpg" style="background-image:url(img/lq/p11.jpg)" alt="Un veler travessa un cel de núvols a La Molina" fetchpriority="high">
+<div class="in pad">
+<div>
+<h1>La Molina 2025</h1>
+<p class="meta"><span>Agost 2025</span><span>87 fotos</span><span>1 vídeo</span></p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button class="btn" data-open="11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Obre la galeria</button>
+<a class="btn sec" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Reprodueix el vídeo</a>
+</div>
+</div>
+<aside class="today" aria-label="Avui a Collserola">
+<h2>Avui a Collserola · 18:40</h2>
+<p class="v">No es vola</p>
+<dl><dt>Vent</dt><dd>7,6 m/s de l’oest (273°)</dd><dt>Temp.</dt><dd>8,4 °C</dd><dt>Reunió</dt><dd>Dijous, a la seu social</dd></dl>
+<p>Observatori Fabra · fa 2 min · dades de mostra</p>
+</aside>
+</div>
+</section>
+
+<main class="rows" id="rows"></main>
+
+<div class="pad">
+<section class="club">
+<p class="big">Des de l’octubre de 1985 volem velers de vessant a Collserola. Som 134 socis, el club de vol silenciós R/C més gran d’Europa.</p>
+<ul><li>Una desena de concursos i trobades l’any</li><li>Vol sense límits, amb ASPAYM i el Taller Sant Jordi</li><li>Membres del Consell Consultiu del Parc de Collserola</li><li>Zones de vol: Xiprers i Pedrera</li></ul>
+</section>
+<footer><span>Club Velers Collserola · Barcelona, 1985 · <a href="mailto:cvc@clubvelerscollserola.cat">cvc@clubvelerscollserola.cat</a></span><span><a href="#">Instagram</a> · <a href="#">YouTube</a> · <a href="#">Privacitat</a> · <a href="#">Cookies</a> · <a href="#">Avís legal</a></span></footer>
+</div>
+
+<dialog id="lb" aria-label="Visor de fotos">
+<div class="lb">
+<div class="bar"><strong id="lbt">La Molina 2025</strong>
+<div style="display:flex;gap:10px"><a class="btn" id="dl" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Descarrega l’original</a>
+<button class="icon-btn" id="close" aria-label="Tanca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+<div class="stage"><img class="lq" id="lq" src="img/lq/p11.jpg" alt=""><img class="hi" id="hi" src="img/t/p11.jpg" alt="La Molina 2025"></div>
+<div class="cap"><span id="cap">Foto pujada per un soci</span><span>Primer es mostra una versió lleugera; la foto bona carrega en segon pla.</span></div>
+</div>
+</dialog>
+
+<script>
+const R=[
+ {h:'Temporada 2026',items:[{up:1},{p:'11',t:'La Molina',m:'Gener 2026 · galeria oberta'}]},
+ {h:'2025',items:[{p:'10',t:'Itàlia',m:'Maig 2025 · 4 vídeos',v:1},{p:'15',t:'La Molina',m:'87 fotos · 1 vídeo'},{p:'01',t:'40 anys · Carta al cel',m:'Vídeo de l’aniversari',v:1},{p:'09',t:'Inauguració de temporada',m:'1 foto · 4 vídeos',v:1},{p:'06',t:'Campionat Bacallà',m:'4 fotos · 6 vídeos',v:1},{p:'03',t:'Varis',m:'Volades de l’any'}]},
+ {h:'Calendari 2026',cal:1,items:[{d:'22 mar',t:'46è Trofeu del Bacallà',w:'Xiprers · 11 h'},{d:'17 maig',t:'Copa Ocelot Open 1,5',w:'Pass. de les Aigües · 16 h'},{d:'5–7 jun',t:'Trobada internacional',w:'Alcover-Reus'},{d:'17–23 ag',t:'49a Trobada social',w:'La Cerdanya'},{d:'20 set',t:'22è Trofeu Pepe Parreño',w:'Campionat social'},{d:'18 oct',t:'24è Vol sense límits',w:'Pedrera · 17 h'}]},
+ {h:'2024',items:[{p:'17',t:'Miquel Caminal Cerdà',m:'Homenatge a la Seu d’Urgell'},{p:'20',t:'Itàlia',m:'Galeria'},{p:'05',t:'Carretera de les Aigües',m:'Juny 2024'},{p:'07',t:'La Molina',m:'Galeria'},{p:'19',t:'Trofeu del Bacallà',m:'Galeria'}]},
+ {h:'Històriques',items:[{p:'22',t:'Els inicis, 1980–85',m:'Fotos escanejades'},{p:'04',t:'Retrat de grup',m:'Arxiu del club'},{p:'26',t:'Vessant, anys 80',m:'Arxiu del club'},{p:'02',t:'Trobada amb ASPAYM',m:'2013'}]}];
+const vid='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
+document.getElementById('rows').innerHTML=R.map(r=>`<section class="row"><h2 class="pad">${r.h} <a href="#">Veure-ho tot</a></h2><div class="rail">${r.items.map(i=>
+ i.up?`<a class="tile up" href="#"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg>Puja les teves fotos</span></span><span class="t">Àrea de socis</span><span class="m">Fotos i vídeos amb el teu nom</span></a>`:
+ r.cal?`<a class="tile poster" href="#"><span class="ph"><span class="d">${i.d}</span><span class="w">${i.w}</span></span><span class="t">${i.t}</span><span class="m">Fet · veure la galeria</span></a>`:
+ `<button class="tile" data-open="${i.p}" data-t="${i.t}"><span class="ph" style="background-image:url(img/lq/p${i.p}.jpg)"><img loading="lazy" src="img/t/p${i.p}.jpg" alt="${i.t}" onload="this.classList.add('ok')">${i.v?`<span class="badge">${vid}Vídeo</span>`:''}</span><span class="t">${i.t}</span><span class="m">${i.m}</span></button>`).join('')}</div></section>`).join('');
+const lb=document.getElementById('lb'),hi=document.getElementById('hi'),lq=document.getElementById('lq');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const p=b.dataset.open;hi.classList.remove('ok');hi.removeAttribute('src');lq.src=`img/lq/p${p}.jpg`;document.getElementById('lbt').textContent=b.dataset.t||'La Molina 2025';document.getElementById('dl').href=`img/p${p}.jpg`;lb.showModal();setTimeout(()=>{hi.onload=()=>hi.classList.add('ok');hi.src=`img/p${p}.jpg`;hi.alt=b.dataset.t||''},350)});
+document.getElementById('close').onclick=()=>lb.close();
+</script>
+</body>
+</html>

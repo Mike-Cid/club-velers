@@ -1,0 +1,445 @@
+{
+  "season": 2026,
+  "events": [
+    {
+      "id": "f3f-calcot-race-2026",
+      "start": "2026-02-07",
+      "end": "2026-02-08",
+      "time": null,
+      "kind": "contest",
+      "place": null,
+      "title": {
+        "ca": "F3F Campionat de Catalunya / Open — Calçot Race",
+        "es": "F3F Campeonato de Cataluña / Open — Calçot Race",
+        "en": "F3F Catalan Championship / Open — Calçot Race",
+        "de": "F3F Katalanische Meisterschaft / Open — Calçot Race"
+      },
+      "detail": null
+    },
+    {
+      "id": "bacalla-2026",
+      "start": "2026-03-22",
+      "end": null,
+      "time": "11:00",
+      "kind": "contest",
+      "place": "Passeig de les Aigües · Xiprers",
+      "title": {
+        "ca": "46è Trofeu del Bacallà",
+        "es": "46.º Trofeu del Bacallà",
+        "en": "46th Trofeu del Bacallà",
+        "de": "46. Trofeu del Bacallà"
+      },
+      "detail": {
+        "ca": "Bufi d'on bufi.",
+        "es": "Sople de donde sople.",
+        "en": "Wherever the wind blows from.",
+        "de": "Egal, woher der Wind weht."
+      }
+    },
+    {
+      "id": "vol-sense-limits-vessant-2026-03-26",
+      "start": "2026-03-26",
+      "end": null,
+      "time": "11:30",
+      "kind": "inclusion",
+      "place": null,
+      "title": {
+        "ca": "Vol sense límits a vessant",
+        "es": "Vol sense límits en ladera",
+        "en": "Vol sense límits on the slope",
+        "de": "Vol sense límits am Hang"
+      },
+      "detail": {
+        "ca": "Amb ASPAYM i Taller Sant Jordi. D'11:30 a 13 h. Vol FPV i iniciació a l'aeromodelisme.",
+        "es": "Con ASPAYM y Taller Sant Jordi. De 11:30 a 13 h. Vuelo FPV e iniciación al aeromodelismo.",
+        "en": "With ASPAYM and Taller Sant Jordi. From 11:30 to 13:00. FPV flying and introduction to aeromodelling.",
+        "de": "Mit ASPAYM und Taller Sant Jordi. Von 11:30 bis 13 Uhr. FPV-Fliegen und Einführung in den Modellflug."
+      }
+    },
+    {
+      "id": "vol-sense-limits-vessant-2026-04-30",
+      "start": "2026-04-30",
+      "end": null,
+      "time": "11:30",
+      "kind": "inclusion",
+      "place": null,
+      "title": {
+        "ca": "Vol sense límits a vessant",
+        "es": "Vol sense límits en ladera",
+        "en": "Vol sense límits on the slope",
+        "de": "Vol sense límits am Hang"
+      },
+      "detail": {
+        "ca": "Amb ASPAYM i Taller Sant Jordi. D'11:30 a 13 h. Vol FPV i iniciació a l'aeromodelisme.",
+        "es": "Con ASPAYM y Taller Sant Jordi. De 11:30 a 13 h. Vuelo FPV e iniciación al aeromodelismo.",
+        "en": "With ASPAYM and Taller Sant Jordi. From 11:30 to 13:00. FPV flying and introduction to aeromodelling.",
+        "de": "Mit ASPAYM und Taller Sant Jordi. Von 11:30 bis 13 Uhr. FPV-Fliegen und Einführung in den Modellflug."
+      }
+    },
+    {
+      "id": "copa-ocelot-2026",
+      "start": "2026-05-17",
+      "end": null,
+      "time": "16:00",
+      "kind": "contest",
+      "place": "Passeig de les Aigües",
+      "title": {
+        "ca": "Copa Ocelot Open 1,5",
+        "es": "Copa Ocelot Open 1,5",
+        "en": "Copa Ocelot Open 1.5",
+        "de": "Copa Ocelot Open 1,5"
+      },
+      "detail": {
+        "ca": "L'F3F més divertit. Pilot 1 vs 1. Obert a tots els clubs.",
+        "es": "El F3F más divertido. Piloto 1 vs 1. Abierto a todos los clubes.",
+        "en": "The most fun F3F. Pilot 1 vs 1. Open to all clubs.",
+        "de": "Das unterhaltsamste F3F. Pilot 1 gegen 1. Offen für alle Vereine."
+      }
+    },
+    {
+      "id": "vol-sense-limits-vessant-2026-05-28",
+      "start": "2026-05-28",
+      "end": null,
+      "time": "11:30",
+      "kind": "inclusion",
+      "place": null,
+      "title": {
+        "ca": "Vol sense límits a vessant",
+        "es": "Vol sense límits en ladera",
+        "en": "Vol sense límits on the slope",
+        "de": "Vol sense límits am Hang"
+      },
+      "detail": {
+        "ca": "Amb ASPAYM i Taller Sant Jordi. D'11:30 a 13 h. Vol FPV i iniciació a l'aeromodelisme.",
+        "es": "Con ASPAYM y Taller Sant Jordi. De 11:30 a 13 h. Vuelo FPV e iniciación al aeromodelismo.",
+        "en": "With ASPAYM and Taller Sant Jordi. From 11:30 to 13:00. FPV flying and introduction to aeromodelling.",
+        "de": "Mit ASPAYM und Taller Sant Jordi. Von 11:30 bis 13 Uhr. FPV-Fliegen und Einführung in den Modellflug."
+      }
+    },
+    {
+      "id": "italia-2026-06",
+      "start": "2026-06-02",
+      "end": "2026-06-11",
+      "time": null,
+      "kind": "meeting",
+      "place": "Monte Cucco · Monte Catria",
+      "title": {
+        "ca": "CVC a Itàlia en vaixell/avió",
+        "es": "CVC en Italia en barco/avión",
+        "en": "CVC in Italy by ship/plane",
+        "de": "CVC in Italien per Schiff/Flugzeug"
+      },
+      "detail": {
+        "ca": "Monte Cucco / Monte Catria. Possibilitat de cap de setmana en avió.",
+        "es": "Monte Cucco / Monte Catria. Posibilidad de fin de semana en avión.",
+        "en": "Monte Cucco / Monte Catria. Option of a weekend trip by plane.",
+        "de": "Monte Cucco / Monte Catria. Möglichkeit eines Wochenendes mit dem Flugzeug."
+      }
+    },
+    {
+      "id": "alcover-reus-2026",
+      "start": "2026-06-05",
+      "end": "2026-06-07",
+      "time": null,
+      "kind": "meeting",
+      "place": "Alcover-Reus",
+      "title": {
+        "ca": "Trobada internacional a Alcover-Reus",
+        "es": "Encuentro internacional en Alcover-Reus",
+        "en": "International meeting at Alcover-Reus",
+        "de": "Internationales Treffen in Alcover-Reus"
+      },
+      "detail": {
+        "ca": "Tres dies de grans velers, meravellós ambient de vol.",
+        "es": "Tres días de grandes veleros, maravilloso ambiente de vuelo.",
+        "en": "Three days of large gliders, a wonderful flying atmosphere.",
+        "de": "Drei Tage mit großen Seglern, wunderbare Flugatmosphäre."
+      }
+    },
+    {
+      "id": "vol-sense-limits-vessant-2026-06",
+      "start": null,
+      "month": 6,
+      "end": null,
+      "time": "11:30",
+      "kind": "inclusion",
+      "place": null,
+      "title": {
+        "ca": "Vol sense límits a vessant",
+        "es": "Vol sense límits en ladera",
+        "en": "Vol sense límits on the slope",
+        "de": "Vol sense límits am Hang"
+      },
+      "detail": {
+        "ca": "Data de juny per definir. Amb ASPAYM i Taller Sant Jordi. D'11:30 a 13 h. Vol FPV i iniciació a l'aeromodelisme.",
+        "es": "Fecha de junio por definir. Con ASPAYM y Taller Sant Jordi. De 11:30 a 13 h. Vuelo FPV e iniciación al aeromodelismo.",
+        "en": "June date to be defined. With ASPAYM and Taller Sant Jordi. From 11:30 to 13:00. FPV flying and introduction to aeromodelling.",
+        "de": "Termin im Juni noch offen. Mit ASPAYM und Taller Sant Jordi. Von 11:30 bis 13 Uhr. FPV-Fliegen und Einführung in den Modellflug."
+      }
+    },
+    {
+      "id": "seu-urgell-2026",
+      "start": null,
+      "month": 7,
+      "end": null,
+      "time": null,
+      "kind": "meeting",
+      "place": "La Seu d'Urgell",
+      "title": {
+        "ca": "Trobada Seu d'Urgell",
+        "es": "Encuentro en La Seu d'Urgell",
+        "en": "La Seu d'Urgell meeting",
+        "de": "Treffen in La Seu d'Urgell"
+      },
+      "detail": {
+        "ca": "De divendres a diumenge, dates de juliol per definir. Velers a vessant i remolc. Des de dijous s'hi pot volar.",
+        "es": "De viernes a domingo, fechas de julio por definir. Veleros de ladera y remolque. Se puede volar desde el jueves.",
+        "en": "Friday to Sunday, July dates to be defined. Slope gliders and aerotow. Flying is possible from Thursday.",
+        "de": "Freitag bis Sonntag, Termine im Juli noch offen. Hangsegler und Flugzeugschlepp. Fliegen ist ab Donnerstag möglich."
+      }
+    },
+    {
+      "id": "trobada-social-cvc-2026",
+      "start": "2026-08-17",
+      "end": "2026-08-23",
+      "time": null,
+      "kind": "meeting",
+      "place": "Cerdanya",
+      "title": {
+        "ca": "49a Trobada social CVC",
+        "es": "49.º Encuentro social CVC",
+        "en": "49th CVC social meeting",
+        "de": "49. CVC-Vereinstreffen"
+      },
+      "detail": {
+        "ca": "Setmana de vol i lleure en família a la Cerdanya.",
+        "es": "Semana de vuelo y ocio en familia en la Cerdanya.",
+        "en": "A week of flying and family leisure in the Cerdanya.",
+        "de": "Eine Woche Fliegen und Freizeit mit der Familie in der Cerdanya."
+      }
+    },
+    {
+      "id": "italia-2026-09",
+      "start": "2026-09-10",
+      "end": "2026-09-18",
+      "time": null,
+      "kind": "meeting",
+      "place": "Monte Cucco · Monte Catria",
+      "title": {
+        "ca": "CVC a Itàlia en vaixell/avió",
+        "es": "CVC en Italia en barco/avión",
+        "en": "CVC in Italy by ship/plane",
+        "de": "CVC in Italien per Schiff/Flugzeug"
+      },
+      "detail": {
+        "ca": "Monte Cucco / Monte Catria. Possibilitat de cap de setmana en avió.",
+        "es": "Monte Cucco / Monte Catria. Posibilidad de fin de semana en avión.",
+        "en": "Monte Cucco / Monte Catria. Option of a weekend trip by plane.",
+        "de": "Monte Cucco / Monte Catria. Möglichkeit eines Wochenendes mit dem Flugzeug."
+      }
+    },
+    {
+      "id": "f3f-open-busa-2026",
+      "start": "2026-09-12",
+      "end": "2026-09-13",
+      "time": null,
+      "kind": "contest",
+      "place": null,
+      "title": {
+        "ca": "F3F Open Busa",
+        "es": "F3F Open Busa",
+        "en": "F3F Open Busa",
+        "de": "F3F Open Busa"
+      },
+      "detail": null
+    },
+    {
+      "id": "pepe-parreno-2026",
+      "start": "2026-09-20",
+      "end": null,
+      "time": null,
+      "kind": "contest",
+      "place": "Passeig de les Aigües",
+      "title": {
+        "ca": "22è Trofeu Pepe Parreño",
+        "es": "22.º Trofeu Pepe Parreño",
+        "en": "22nd Trofeu Pepe Parreño",
+        "de": "22. Trofeu Pepe Parreño"
+      },
+      "detail": {
+        "ca": "Campionat social. Pilot 1 vs 1. Berenar a vessant.",
+        "es": "Campeonato social. Piloto 1 vs 1. Merienda en la ladera.",
+        "en": "Club championship. Pilot 1 vs 1. Afternoon snack on the slope.",
+        "de": "Vereinsmeisterschaft. Pilot 1 gegen 1. Imbiss am Hang."
+      }
+    },
+    {
+      "id": "festa-major-les-corts-2026",
+      "start": "2026-10-10",
+      "end": null,
+      "time": "12:00",
+      "kind": "meeting",
+      "place": "Districte de les Corts · Seu social",
+      "title": {
+        "ca": "Festa Major de les Corts",
+        "es": "Fiesta Mayor de Les Corts",
+        "en": "Festa Major de les Corts",
+        "de": "Festa Major de les Corts"
+      },
+      "detail": {
+        "ca": "Districte de les Corts. Concurs infantil i aperitiu a la seu social.",
+        "es": "Distrito de Les Corts. Concurso infantil y aperitivo en la sede social.",
+        "en": "Les Corts district festival. Children's contest and aperitif at the club seat.",
+        "de": "Stadtteilfest im Bezirk Les Corts. Kinderwettbewerb und Aperitif im Vereinslokal."
+      }
+    },
+    {
+      "id": "vol-sense-limits-2026",
+      "start": "2026-10-18",
+      "end": null,
+      "time": "17:00",
+      "kind": "inclusion",
+      "place": "Pedrera",
+      "title": {
+        "ca": "24è Vol sense límits",
+        "es": "24.º Vol sense límits",
+        "en": "24th Vol sense límits",
+        "de": "24. Vol sense límits"
+      },
+      "detail": {
+        "ca": "Districte de les Corts / fi de curs. Amb ASPAYM i Taller Sant Jordi. Xocolatada de fi de festa.",
+        "es": "Distrito de Les Corts / fin de curso. Con ASPAYM y Taller Sant Jordi. Chocolatada de fin de fiesta.",
+        "en": "Les Corts district / end of the course. With ASPAYM and Taller Sant Jordi. Hot chocolate to close the day.",
+        "de": "Bezirk Les Corts / Kursabschluss. Mit ASPAYM und Taller Sant Jordi. Heiße Schokolade zum Abschluss."
+      }
+    },
+    {
+      "id": "f3f-santa-coloma-2026",
+      "start": "2026-12-12",
+      "end": "2026-12-13",
+      "time": null,
+      "kind": "contest",
+      "place": null,
+      "title": {
+        "ca": "F3F Santa Coloma",
+        "es": "F3F Santa Coloma",
+        "en": "F3F Santa Coloma",
+        "de": "F3F Santa Coloma"
+      },
+      "detail": null
+    },
+    {
+      "id": "smou-park-in-day-2026",
+      "start": null,
+      "month": null,
+      "end": null,
+      "time": null,
+      "kind": "inclusion",
+      "place": null,
+      "title": {
+        "ca": "Barcelona Smou / Park in Day",
+        "es": "Barcelona Smou / Park in Day",
+        "en": "Barcelona Smou / Park in Day",
+        "de": "Barcelona Smou / Park in Day"
+      },
+      "detail": {
+        "ca": "Juny o setembre, data per definir. Activitats al local social.",
+        "es": "Junio o septiembre, fecha por definir. Actividades en el local social.",
+        "en": "June or September, date to be defined. Activities at the club premises.",
+        "de": "Juni oder September, Termin noch offen. Aktivitäten im Vereinslokal."
+      }
+    }
+  ],
+  "recurring": [
+    {
+      "id": "racbsa-montcada",
+      "title": {
+        "ca": "Remolc i velers elèctrics a RACBSA Montcada",
+        "es": "Remolque y veleros eléctricos en RACBSA Montcada",
+        "en": "Aerotow and electric gliders at RACBSA Montcada",
+        "de": "Flugzeugschlepp und Elektrosegler bei RACBSA Montcada"
+      },
+      "detail": {
+        "ca": "De 13 h fins a la posta de sol. S'apliquen les normes del club. Els no socis de RACBSA han d'avisar prèviament.",
+        "es": "De 13 h hasta la puesta de sol. Se aplican las normas del club. Los no socios de RACBSA deben avisar previamente.",
+        "en": "From 13:00 until sunset. Club rules apply. Non-RACBSA members must give prior notice.",
+        "de": "Von 13 Uhr bis Sonnenuntergang. Es gelten die Vereinsregeln. Nichtmitglieder von RACBSA müssen sich vorher anmelden."
+      }
+    },
+    {
+      "id": "remolc-social-reus",
+      "title": {
+        "ca": "Remolc social a Reus",
+        "es": "Remolque social en Reus",
+        "en": "Club aerotow day in Reus",
+        "de": "Vereins-Schlepptag in Reus"
+      },
+      "detail": {
+        "ca": "Camp d'Alcover, dates per definir. Dinar al camp / barbacoa.",
+        "es": "Camp d'Alcover, fechas por definir. Comida en el campo / barbacoa.",
+        "en": "Camp d'Alcover, dates to be defined. Lunch at the field / BBQ.",
+        "de": "Camp d'Alcover, Termine noch offen. Mittagessen am Platz / Grillen."
+      }
+    },
+    {
+      "id": "remolc-saragossa",
+      "title": {
+        "ca": "Remolc a Saragossa",
+        "es": "Remolque en Zaragoza",
+        "en": "Aerotow in Zaragoza",
+        "de": "Flugzeugschlepp in Saragossa"
+      },
+      "detail": {
+        "ca": "Octubre, per definir. Camp de Peñaflor, cap de setmana.",
+        "es": "Octubre, por definir. Campo de Peñaflor, fin de semana.",
+        "en": "October, to be defined. Peñaflor field, weekend.",
+        "de": "Oktober, noch offen. Flugplatz Peñaflor, Wochenende."
+      }
+    },
+    {
+      "id": "conferencies",
+      "title": {
+        "ca": "Conferències",
+        "es": "Conferencias",
+        "en": "Talks",
+        "de": "Vorträge"
+      },
+      "detail": {
+        "ca": "Informació per correu electrònic uns dies abans. Local social / Josep Buxeres.",
+        "es": "Información por correo electrónico unos días antes. Local social / Josep Buxeres.",
+        "en": "Information by email a few days before. Club premises / Josep Buxeres.",
+        "de": "Informationen per E-Mail einige Tage vorher. Vereinslokal / Josep Buxeres."
+      }
+    },
+    {
+      "id": "tallers-construccio",
+      "title": {
+        "ca": "Tallers de construcció",
+        "es": "Talleres de construcción",
+        "en": "Building workshops",
+        "de": "Bauworkshops"
+      },
+      "detail": {
+        "ca": "Informació per correu electrònic. Local social / Josep García.",
+        "es": "Información por correo electrónico. Local social / Josep García.",
+        "en": "Information by email. Club premises / Josep García.",
+        "de": "Informationen per E-Mail. Vereinslokal / Josep García."
+      }
+    },
+    {
+      "id": "reunio-seu-social",
+      "title": {
+        "ca": "Reunió a la seu social",
+        "es": "Reunión en la sede social",
+        "en": "Meeting at the club seat",
+        "de": "Treffen im Vereinslokal"
+      },
+      "detail": {
+        "ca": "Cada dijous.",
+        "es": "Cada jueves.",
+        "en": "Every Thursday.",
+        "de": "Jeden Donnerstag."
+      }
+    }
+  ]
+}

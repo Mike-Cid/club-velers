@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · Butlletí — Club Velers Collserola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#04231a;--bft:#3dbb8c;--pale:#dff3e9;--line:color-mix(in oklab,var(--ink) 22%,transparent);}
+body[data-bft="calma"]{--bft:#8fd0ee;--pale:#e6f4fb;--ink:#05222e}
+body[data-bft="moderat"]{--bft:#3dbb8c;--pale:#dff3e9;--ink:#04231a}
+body[data-bft="fresc"]{--bft:#f3c43a;--pale:#fbf0cf;--ink:#2b1e00}
+body[data-bft="fort"]{--bft:#ef7445;--pale:#fbe1d6;--ink:#2a0c00}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;font-stretch:100%;color:var(--ink);background:var(--pale);transition:background .9s cubic-bezier(.16,1,.3,1),color .6s;font-size:17px;line-height:1.5}
+::selection{background:var(--ink);color:var(--bft)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.sky{background:var(--bft);transition:background .9s cubic-bezier(.16,1,.3,1)}
+header.top{display:flex;align-items:center;gap:28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:80%;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.brand img{height:26px}
+nav.main{display:flex;gap:22px;margin-left:auto;font-weight:500;font-size:15px}
+nav.main a{text-decoration:none}nav.main a:hover{text-decoration:underline}
+.lang{display:flex;gap:2px;font-size:13px;font-weight:600}
+.lang a{padding:4px 6px;text-decoration:none;border-radius:3px}
+.lang a[aria-current]{background:var(--ink);color:var(--bft)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bft)}
+.btn:hover{transform:translateY(-1px)}
+.mast{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 0;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4vw,56px) 0 20px}
+h1.verdict{font-size:clamp(64px,10vw,140px);line-height:.86;font-weight:850;font-stretch:68%;letter-spacing:-.035em;text-wrap:balance}
+.force{margin-top:18px;font-size:clamp(20px,2vw,26px);font-weight:600;font-stretch:90%}
+table.obs{margin-top:28px;border-collapse:collapse;width:100%;max-width:560px;font-variant-numeric:tabular-nums}
+table.obs th{font-size:13px;font-weight:600;text-align:left;padding:0 0 6px;border-bottom:1.5px solid var(--ink)}
+table.obs td{font-size:clamp(28px,3.2vw,40px);font-weight:750;font-stretch:75%;padding:8px 0 0}
+table.obs td small{font-size:max(14px,.5em);font-weight:600;margin-left:3px}
+.sites{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:color-mix(in oklab,var(--ink) 9%,transparent);font-weight:600;font-size:15px}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.dial{width:100%;max-width:470px;justify-self:end}
+.dial .needle{transform-origin:200px 200px;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.trace{padding:6px 0 26px}
+.trace-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.sim{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.sim span{margin-right:6px}
+.sim button{font:inherit;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.sim button[aria-pressed="true"]{background:var(--ink);color:var(--bft)}
+section{padding:clamp(56px,7vw,96px) 0}
+h2{font-size:clamp(40px,5vw,72px);font-weight:850;font-stretch:70%;letter-spacing:-.03em;line-height:.92;margin-bottom:28px;text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-bottom:34px}
+.step{position:relative;aspect-ratio:1/1.15;border-radius:8px;border:1.5px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:8px;font-size:13px;font-weight:700}
+.step.on{background:var(--ink);color:var(--pale)}
+.step.on b{font-size:clamp(18px,2vw,28px);font-stretch:70%}
+.step.now{outline:3px solid var(--bft);outline-offset:3px}
+.step.now::after{content:"Ara";position:absolute;top:-30px;left:50%;translate:-50% 0;font-size:12px;background:var(--bft);padding:2px 8px;border-radius:999px;color:var(--ink)}
+.events{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.ev{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.ev time{font-weight:800;font-stretch:75%;font-size:20px;font-variant-numeric:tabular-nums}
+.ev h3{font-size:18px;font-weight:700;line-height:1.25}
+.ev p{font-size:15px;opacity:.82}
+.note{margin-top:28px;font-weight:600}
+.where{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.where figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.where h3{font-size:30px;font-weight:850;font-stretch:72%;margin-top:14px}
+.where p{max-width:40ch}
+.club{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+.club p.lede{font-size:clamp(26px,2.8vw,38px);font-weight:600;font-stretch:88%;line-height:1.15;letter-spacing:-.01em;text-wrap:pretty}
+.club ul{list-style:none;padding:0;columns:1}
+.club li{padding:14px 0;border-top:1px solid var(--line)}
+.club li b{display:block;font-size:18px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:10px}
+.gal a{position:relative;display:block;border-radius:10px;overflow:hidden;text-decoration:none}
+.gal a:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.gal a:hover img{transform:scale(1.04)}
+.gal span{position:absolute;left:12px;bottom:12px;background:var(--pale);padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.socis{background:var(--ink);color:var(--pale);border-radius:18px;padding:clamp(28px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.socis h2{margin:0 0 10px;color:var(--bft)}
+.socis .btn{border-color:var(--bft);color:var(--bft)}.socis .btn.solid{background:var(--bft);color:var(--ink)}
+footer{padding:48px 0 64px;border-top:1px solid var(--line);font-size:15px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer h4{font-size:13px;margin-bottom:8px}
+footer ul{list-style:none;padding:0;line-height:1.9}
+.demo{font-size:13px;font-weight:500;font-style:italic}
+@media (max-width:900px){nav.main{display:none}.hero{grid-template-columns:1fr}.dial{justify-self:center;max-width:340px}.steps{grid-template-columns:repeat(4,1fr)}.step.on b{font-size:15px}.events,.where,.club,footer{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}.gal a:first-child{grid-column:span 2;grid-row:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;place-items:center;cursor:pointer;flex:none}.menu svg{width:24px;height:24px}
+@media (max-width:600px){header .lang,.margin .lang{display:none}.menu{display:grid}header,.margin .wrap{gap:10px!important}header .btn,.margin .btn{padding:8px 12px;font-size:14px;margin-left:auto;white-space:nowrap}.brand{font-size:16px!important}.brand span{display:none}}
+</style>
+</head>
+<body data-bft="moderat">
+<div class="sky">
+<div class="wrap">
+<header class="top">
+<a class="brand" href="#"><img src="img/logo-mark.png" alt="">Club Velers Collserola</a>
+<nav class="main" aria-label="Principal"><a href="#vent">Vent</a><a href="#calendari">Calendari</a><a href="#galeries">Galeries</a><a href="#on">On volem</a><a href="#club">El club</a><a href="#">Tècnica</a><a href="#">Contacte</a></nav>
+<div class="lang" aria-label="Idioma"><a href="#" aria-current="true">CA</a><a href="#">ES</a><a href="#">EN</a><a href="#">DE</a></div>
+<a class="btn solid" href="#socis">Àrea de socis</a><button class="menu" aria-label="Obre el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="mast"><span>Butlletí de vol · Dissabte 19 de desembre de 2026 · 18:40</span><span>Observatori Fabra, Collserola · actualitzat fa 2 min</span></div>
+<div class="hero" id="vent">
+<div>
+<h1 class="verdict" id="verdict">Avui no es vola.</h1>
+<p class="force" id="force">Força 4 · Vent moderat de l’oest</p>
+<table class="obs"><thead><tr><th>Velocitat</th><th>Direcció</th><th>Temperatura</th></tr></thead>
+<tbody><tr><td id="ms">7,6<small>m/s</small></td><td id="deg">273°<small>O</small></td><td id="tc">8,4<small>°C</small></td></tr></tbody></table>
+<div class="sites"><span class="chip"><i></i>Xiprers · tancat</span><span class="chip"><i></i>Pedrera · tancat</span><a class="chip" href="#">Previsió 7 dies →</a></div>
+</div>
+<svg class="dial" viewBox="0 0 400 400" role="img" aria-labelledby="dialt">
+<title id="dialt">Rosa dels vents: vent de 273 graus, 7,6 metres per segon</title>
+<circle cx="200" cy="200" r="186" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1"/>
+<g id="ticks" stroke="currentColor"></g>
+<g font-family="Archivo" font-weight="800" font-size="20" text-anchor="middle" fill="currentColor">
+<text x="200" y="44">N</text><text x="362" y="207">E</text><text x="200" y="372">S</text><text x="38" y="207">O</text>
+<text x="320" y="92" font-size="14" font-weight="600">NE</text><text x="320" y="320" font-size="14" font-weight="600">SE</text><text x="80" y="320" font-size="14" font-weight="600">SO</text><text x="80" y="92" font-size="14" font-weight="600">NO</text></g>
+<g class="needle" id="needle" style="transform:rotate(273deg)">
+<path d="M200 22 L214 70 L200 62 L186 70 Z" fill="currentColor"/>
+<line x1="200" y1="62" x2="200" y2="150" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/></g>
+<text x="200" y="212" text-anchor="middle" font-family="Archivo" font-weight="850" font-stretch="70%" font-size="78" fill="currentColor" id="dialms">7,6</text>
+<text x="200" y="244" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="18" fill="currentColor">m/s · ve de l’oest</text>
+</svg>
+</div>
+<div class="trace">
+<div class="trace-head"><span>Vent a l’Observatori Fabra, darreres 24 h <span class="demo">(dades de mostra)</span></span>
+<div class="sim" role="group" aria-label="Demostració de colors"><span class="demo">Demostració: el color de la web segueix el vent</span>
+<button data-s="calma" aria-pressed="false">Calma</button><button data-s="moderat" aria-pressed="true">Moderat</button><button data-s="fresc" aria-pressed="false">Fresc</button><button data-s="fort" aria-pressed="false">Fort</button></div></div>
+<svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="width:100%;height:110px;display:block;margin-top:10px" aria-hidden="true">
+<line x1="0" x2="1200" y1="40" y2="40" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 6"/><line x1="0" x2="1200" y1="80" y2="80" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 6"/>
+<polyline id="tr" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points=""/>
+<circle id="nowdot" r="7" fill="currentColor"/></svg>
+</div>
+</div>
+</div>
+
+<main>
+<section id="calendari"><div class="wrap">
+<h2>Temporada 2026</h2>
+<div class="steps" id="steps"></div>
+<div class="events">
+<div class="ev"><time>22 mar</time><div><h3>46è Trofeu del Bacallà</h3><p>Passeig de les Aigües · Xiprers · 11 h</p></div></div>
+<div class="ev"><time>17 maig</time><div><h3>Copa Ocelot Open 1,5 — l’F3F més divertit</h3><p>Passeig de les Aigües · 16 h · obert a tots els clubs</p></div></div>
+<div class="ev"><time>5–7 juny</time><div><h3>Trobada internacional a Alcover-Reus</h3><p>Tres dies de grans velers</p></div></div>
+<div class="ev"><time>17–23 ag</time><div><h3>49a Trobada social CVC</h3><p>Setmana de vol i lleure en família a la Cerdanya</p></div></div>
+<div class="ev"><time>20 set</time><div><h3>22è Trofeu Pepe Parreño · Campionat social</h3><p>Pilot 1 vs 1 · Passeig de les Aigües · berenar a vessant</p></div></div>
+<div class="ev"><time>18 oct</time><div><h3>24è Vol sense límits</h3><p>Pedrera · 17 h · xocolatada de fi de festa</p></div></div>
+</div>
+<p class="note">Cada dijous i dilluns, reunió a la seu social, oberta a tothom. El calendari 2027 es publicarà aviat.</p>
+</div></section>
+
+<section id="galeries" style="padding-top:0"><div class="wrap">
+<h2>Les últimes galeries</h2>
+<div class="gal">
+<a href="#"><img src="img/p11.jpg" alt="Veler sobre un cel de núvols a La Molina"><span>La Molina 2025 · 87 fotos</span></a>
+<a href="#"><img src="img/p06.jpg" alt="Guanyadors del Trofeu del Bacallà"><span>Bacallà 2025</span></a>
+<a href="#"><img src="img/p10.jpg" alt="Veler per sobre dels núvols"><span>Itàlia 2025</span></a>
+<a href="#"><img src="img/p01.jpg" alt="Socis amb un veler davant la Torre de Collserola"><span>40 anys · Carta al cel</span></a>
+<a href="#"><img src="img/p22.jpg" alt="Velers dels anys vuitanta"><span>Històriques</span></a>
+</div>
+</div></section>
+
+<section id="on" style="background:var(--bft);transition:background .9s"><div class="wrap">
+<h2>On volem</h2>
+<div class="where">
+<figure><img src="img/p05.jpg" alt="Veler sobre el vessant"><h3>Xiprers</h3><p>Ús exclusiu de velers de vessant de radiocontrol.</p></figure>
+<figure><img src="img/p09.jpg" alt="Llançament d’un veler a mà"><h3>Pedrera</h3><p>Ús exclusiu de velers de vessant de radiocontrol.</p></figure>
+<figure><img src="img/p02.jpg" alt="Trobada del club amb ASPAYM"><h3>Seu social</h3><p>Reunions obertes a tothom.</p></figure>
+</div></div></section>
+
+<section id="club"><div class="wrap club">
+<div><h2>El club</h2><p class="lede">Fundat l’octubre de 1985 per un grup d’amics que portaven més de deu anys volant junts. Avui som 134 socis i el club de vol silenciós R/C més gran d’Europa.</p></div>
+<ul>
+<li><b>Una desena de concursos l’any</b>Per als socis, per als més joves i per a persones amb discapacitat.</li>
+<li><b>Part del Parc de Collserola</b>Som membres del seu Consell Consultiu.</li>
+<li><b>Vol sense límits</b>Amb ASPAYM i el Taller Sant Jordi, iniciació al vol FPV.</li>
+</ul>
+</div></section>
+
+<section id="socis" style="padding-top:0"><div class="wrap">
+<div class="socis"><div><h2>Àrea de socis</h2><p>Puja les fotos i els vídeos de la teva última volada. Apareixeran a la galeria de l’esdeveniment amb el teu nom.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="#">Entra</a><a class="btn" href="#">Puja fotos</a></div></div>
+</div></section>
+</main>
+
+<footer class="wrap">
+<div><a class="brand" href="#"><img src="img/logo-mark.png" alt="">Club Velers Collserola</a><p style="margin-top:10px">Fundat a Barcelona l’any 1985.<br><a href="mailto:cvc@clubvelerscollserola.cat">cvc@clubvelerscollserola.cat</a></p></div>
+<div><h4>Club</h4><ul><li><a href="#">Qui som</a></li><li><a href="#">On som</a></li><li><a href="#">Contacte</a></li></ul></div>
+<div><h4>Segueix-nos</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="#">Privacitat</a></li><li><a href="#">Cookies</a></li><li><a href="#">Avís legal</a></li></ul></div>
+</footer>
+
+<script>
+const ticks=document.getElementById('ticks');
+for(let a=0;a<360;a+=10){const r=a*Math.PI/180,l=a%90===0?18:a%30===0?12:7;const x1=200+Math.sin(r)*186,y1=200-Math.cos(r)*186,x2=200+Math.sin(r)*(186-l),y2=200-Math.cos(r)*(186-l);ticks.insertAdjacentHTML('beforeend',`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${a%30?1:2}"/>`)}
+const S={calma:{ms:1.4,deg:135,t:14.1,f:'Força 1 · Ventolina del sud-est',v:'Força 1. Ventolina.',c:'SE'},moderat:{ms:7.6,deg:273,t:8.4,f:'Força 4 · Vent moderat de l’oest',v:'Avui no es vola.',c:'O'},fresc:{ms:9.4,deg:150,t:16.0,f:'Força 5 · Vent fresc del sud-est',v:'Força 5. Vent fresc.',c:'SE'},fort:{ms:12.8,deg:320,t:5.2,f:'Força 6 · Vent fort del nord-oest',v:'Força 6. Vent fort.',c:'NO'}};
+const fmt=n=>n.toFixed(1).replace('.',',');
+function trace(base){let p=[],y;for(let i=0;i<=48;i++){y=base+Math.sin(i/4)*1.6+Math.sin(i/1.7)*.8;p.push(`${i*25},${110-y*7}`)}document.getElementById('tr').setAttribute('points',p.join(' '));const last=p.at(-1).split(',');const d=document.getElementById('nowdot');d.setAttribute('cx',last[0]-4);d.setAttribute('cy',last[1])}
+function set(k){const s=S[k];document.body.dataset.bft=k;document.getElementById('verdict').textContent=s.v;document.getElementById('force').textContent=s.f;document.getElementById('ms').innerHTML=fmt(s.ms)+'<small>m/s</small>';document.getElementById('dialms').textContent=fmt(s.ms);document.getElementById('deg').innerHTML=s.deg+'°<small>'+s.c+'</small>';document.getElementById('tc').innerHTML=fmt(s.t)+'<small>°C</small>';document.getElementById('needle').style.transform=`rotate(${s.deg}deg)`;document.querySelectorAll('.sim button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));trace(s.ms)}
+document.querySelectorAll('.sim button').forEach(b=>b.onclick=()=>set(b.dataset.s));trace(7.6);
+const M=['Gen','Feb','Mar','Abr','Mai','Jun','Jul','Ago','Set','Oct','Nov','Des'],E={1:'Calçot Race',2:'Bacallà',3:'ASPAYM',4:'Ocelot',5:'Alcover',6:'Seu d’Urgell',7:'Cerdanya',8:'Parreño',9:'Vol sense límits',11:'F3F Santa Coloma'};
+document.getElementById('steps').innerHTML=M.map((m,i)=>`<div class="step${E[i]?' on':''}${i===11?' now':''}"><span>${m}</span>${E[i]?`<b>${E[i]}</b>`:''}</div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+[
+  {
+    "category": "year",
+    "year": 2012,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2012,
+    "slug": "bacalla",
+    "title": "Bacallà",
+    "oldTitle": "Bacalla",
+    "folder": "imagenes/multimedia/2012/Bacalla",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2012,
+    "slug": "varis",
+    "title": "Varis",
+    "oldTitle": "Varios",
+    "folder": "imagenes/multimedia/2012",
+    "looseFilesOnly": true
+  },
+  {
+    "category": "year",
+    "year": 2013,
+    "slug": "varis",
+    "title": "Varis",
+    "oldTitle": "Varios",
+    "folder": "imagenes/multimedia/2013",
+    "looseFilesOnly": true
+  },
+  {
+    "category": "year",
+    "year": 2013,
+    "slug": "copa-ocelot",
+    "title": "Copa Ocelot",
+    "oldTitle": "Copa Ocelot",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2014,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": "imagenes/multimedia/2014/La Molina",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2014,
+    "slug": "la-seu",
+    "title": "La Seu",
+    "oldTitle": "La Seu",
+    "folder": "imagenes/multimedia/2014/La Seu",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2014,
+    "slug": "homenatge-antonio-huerta",
+    "title": "Homenatge Antonio Huerta",
+    "oldTitle": "Homenatge Antonio Huerta",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2014,
+    "slug": "gran-copa-suru",
+    "title": "Gran Copa Suru",
+    "oldTitle": "Gran Copa Suru",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2014,
+    "slug": "copa-ocelot",
+    "title": "Copa Ocelot",
+    "oldTitle": "Copa Ocelot",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2015,
+    "slug": "varis",
+    "title": "Varis",
+    "oldTitle": "Varios",
+    "folder": "imagenes/multimedia/2015",
+    "looseFilesOnly": true
+  },
+  {
+    "category": "year",
+    "year": 2015,
+    "slug": "copa-ocelot",
+    "title": "Copa Ocelot",
+    "oldTitle": "Copa Ocelot",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2016,
+    "slug": "italia",
+    "title": "Itàlia",
+    "oldTitle": "Italia",
+    "folder": "imagenes/multimedia/2016/Italia",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2016,
+    "slug": "aspaym",
+    "title": "ASPAYM",
+    "oldTitle": "ASPAYM",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2016,
+    "slug": "pepe-parreno",
+    "title": "Pepe Parreño",
+    "oldTitle": "Pepe Parreño",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2016,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": "imagenes/multimedia/2016/La Molina",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2017,
+    "slug": "vol-sense-limits",
+    "title": "Vol sense límits",
+    "oldTitle": "Vol sense limits",
+    "folder": "imagenes/multimedia/2017/Vol sense limits",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2017,
+    "slug": "millau",
+    "title": "Millau",
+    "oldTitle": "Millau",
+    "folder": "imagenes/multimedia/2017/Millau",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2017,
+    "slug": "varis",
+    "title": "Varis",
+    "oldTitle": "Varios",
+    "folder": "imagenes/multimedia/2017/Pepe Parreno",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2017,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": "imagenes/multimedia/2017/La Molina",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2018,
+    "slug": "reportatge-generalitat",
+    "title": "Reportatge Generalitat",
+    "oldTitle": "Reportaje Generalitat",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2019,
+    "slug": "aspaym",
+    "title": "ASPAYM",
+    "oldTitle": "ASPAYM",
+    "folder": "imagenes/multimedia/2019/Aspaym",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2019,
+    "slug": "varis",
+    "title": "Varis",
+    "oldTitle": "Varios",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2019,
+    "slug": "italia",
+    "title": "Itàlia",
+    "oldTitle": "Italia",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2020,
+    "slug": "varis",
+    "title": "Varis",
+    "oldTitle": "Varios",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2020,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2021,
+    "slug": "varis",
+    "title": "Varis",
+    "oldTitle": "Varios",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2022,
+    "slug": "italia",
+    "title": "Itàlia",
+    "oldTitle": "Itàlia",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2022,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": "imagenes/multimedia/2022/La Molina",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2023,
+    "slug": "inauguracio-del-local",
+    "title": "Inauguració del local",
+    "oldTitle": "Inaguració del local",
+    "folder": "imagenes/multimedia/2023/Nuevo Local",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2023,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": "imagenes/multimedia/2023/La Molina",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2024,
+    "slug": "miquel-caminal-cerda",
+    "title": "Miquel Caminal Cerdà",
+    "oldTitle": "Miquel Caminal Cerdà",
+    "folder": null,
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2024,
+    "slug": "italia",
+    "title": "Itàlia",
+    "oldTitle": "Itàlia",
+    "folder": "imagenes/multimedia/2024/Italia",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2024,
+    "slug": "carretera-de-les-aigues-barcelona-juny-2024",
+    "title": "Carretera de les Aigües. Barcelona. Juny 2024",
+    "oldTitle": "Carretera de les Aigües. Barcelona. Juny 2024.",
+    "folder": "imagenes/multimedia/2024/Carretera De Les Aigues. Barcelona.",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2024,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": "imagenes/multimedia/2024/La Molina",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2024,
+    "slug": "trofeu-del-bacalla",
+    "title": "Trofeu del Bacallà",
+    "oldTitle": "Trofeu del Bacallà",
+    "folder": "imagenes/multimedia/2024/Bacalla",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2025,
+    "slug": "italia",
+    "title": "Itàlia",
+    "oldTitle": "Italia",
+    "folder": "imagenes/multimedia/2025/Italia",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2025,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": "imagenes/multimedia/2025/La Molina",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2025,
+    "slug": "varis",
+    "title": "Varis",
+    "oldTitle": "Varios",
+    "folder": "imagenes/multimedia/2025/Varios",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2025,
+    "slug": "cvc-40e-aniversari-carta-al-cel",
+    "title": "CVC 40è aniversari - Carta al cel",
+    "oldTitle": "CVC 40 Aniversari - Carta Al Cel",
+    "folder": "imagenes/multimedia/2025/Cvc 40 Aniversari - Carta Al Cel",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2025,
+    "slug": "inauguracio-de-temporada",
+    "title": "Inauguració de temporada",
+    "oldTitle": "Inaguracion Temporada",
+    "folder": "imagenes/multimedia/2025/Inaguracion Temporada",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2025,
+    "slug": "campionat-del-bacalla",
+    "title": "Campionat del Bacallà",
+    "oldTitle": "Campeonato Bacalla",
+    "folder": "imagenes/multimedia/2025/Campeonato Bacalla",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "year",
+    "year": 2026,
+    "slug": "la-molina",
+    "title": "La Molina",
+    "oldTitle": "La Molina",
+    "folder": "imagenes/multimedia/2026/La Molina",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "historiques",
+    "year": null,
+    "slug": "historiques",
+    "title": "Històriques",
+    "oldTitle": "Históricas",
+    "folder": "imagenes/multimedia/Historicas",
+    "looseFilesOnly": false
+  },
+  {
+    "category": "tecnica",
+    "year": null,
+    "slug": "palillos",
+    "title": "Palillos",
+    "oldTitle": "Palillos",
+    "folder": "imagenes/varios/Construcciones/Palillos",
+    "looseFilesOnly": false
+  }
+]

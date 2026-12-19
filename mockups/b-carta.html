@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · Carta de vol — Club Velers Collserola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef0e4;--terrain:#d9e2c4;--ink:#1d2a24;--mag:#a3155f;--aero:#1b4b94;--sea:#c3deea;--city:#efe2a6;--rule:#9fb0a2}
+*{box-sizing:border-box;margin:0}
+body{font-family:Barlow,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55}
+::selection{background:var(--mag);color:#fff}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.cond{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+/* chart margin = navigation */
+.margin{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink)}
+.margin .wrap{display:flex;align-items:center;gap:24px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed";font-weight:800;font-size:21px;text-transform:uppercase;letter-spacing:.03em}
+.brand img{height:24px}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{font-family:"Barlow Condensed";font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:6px 10px;border-radius:3px}
+nav.main a:hover{background:var(--ink);color:var(--paper)}
+.lang{font-family:"Barlow Condensed";font-weight:700;font-size:15px;display:flex;gap:6px}
+.lang a{text-decoration:none;font-weight:500}.lang a[aria-current]{font-weight:800;color:var(--mag);text-decoration:underline}
+.btn{font-family:"Barlow Condensed";font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em;padding:9px 16px;border:2px solid var(--mag);color:var(--mag);background:var(--paper);text-decoration:none;border-radius:3px;display:inline-block}
+.btn.solid{background:var(--mag);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.ruler{height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 120px);background-size:auto 5px,auto 10px;background-repeat:repeat-x;opacity:.7}
+/* hero chart */
+.chart{position:relative;height:min(88vh,820px);min-height:600px;overflow:hidden;border-bottom:2px solid var(--ink)}
+.chart svg.map{position:absolute;inset:0;width:100%;height:100%}
+.cartouche{position:absolute;left:clamp(16px,3vw,40px);top:28px;background:var(--paper);border:2px solid var(--ink);padding:18px 22px 16px;max-width:420px}
+.cartouche h1{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(40px,4.4vw,64px);line-height:.92;text-transform:uppercase;letter-spacing:.01em}
+.cartouche p{margin-top:10px;font-size:15px}
+.cartouche .cond{font-size:14px;font-weight:600;border-top:1px solid var(--ink);margin-top:12px;padding-top:8px;display:flex;justify-content:space-between}
+.legend{position:absolute;right:clamp(16px,3vw,40px);top:28px;width:min(360px,40vw);background:#fbfcf7;border:2px solid var(--aero);padding:18px 20px}
+.legend h2{font-family:"Barlow Condensed";font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.06em;color:var(--aero);display:flex;justify-content:space-between}
+.verdict{font-family:"Barlow Condensed";font-weight:800;font-size:46px;line-height:1;text-transform:uppercase;color:var(--mag);margin:10px 0 4px}
+.legend dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-variant-numeric:tabular-nums;margin:12px 0;padding:12px 0;border-block:1px solid var(--rule)}
+.legend dt{font-family:"Barlow Condensed";font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:15px}
+.legend dd{font-weight:600}
+.legend ul{list-style:none;padding:0;font-size:15px}
+.legend li{display:flex;align-items:center;gap:10px;padding:3px 0}
+.sym{width:22px;height:22px;flex:none}
+.small{font-size:13px}
+/* NOTAM */
+section{padding:clamp(56px,7vw,96px) 0}
+h2.sec{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(44px,5.5vw,80px);line-height:.9;text-transform:uppercase;letter-spacing:.01em;margin-bottom:8px}
+.sub{max-width:60ch;margin-bottom:32px}
+.notams{border-top:2px solid var(--ink)}
+.notam{display:grid;grid-template-columns:140px 170px 1fr auto;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.notam .id{font-family:"Barlow Condensed";font-weight:700;color:var(--mag);letter-spacing:.05em}
+.notam time{font-family:"Barlow Condensed";font-weight:800;font-size:24px;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.notam h3{font-family:"Barlow Condensed";font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.notam p{font-size:15px}
+.notam .loc{font-family:"Barlow Condensed";font-weight:600;text-transform:uppercase;font-size:15px;letter-spacing:.05em;color:var(--aero);text-align:right}
+.notam.past time,.notam.past h3{color:#4a5a52}.notam.past .id::after{content:" · fet";color:var(--ink)}
+/* sheets */
+.sheets{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.sheet{text-decoration:none;background:#fbfcf7;border:2px solid var(--ink);display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.sheet:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 30px -12px rgba(29,42,36,.45)}
+.sheet img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:2px solid var(--ink);filter:saturate(.9)}
+.sheet div{padding:12px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sheet b{font-family:"Barlow Condensed";font-weight:800;font-size:30px;line-height:1}
+.sheet span{font-size:14px;text-align:right}
+/* club */
+.club{display:grid;grid-template-columns:1fr 1fr;gap:56px;border-top:2px solid var(--ink);padding-top:40px}
+.club .big{font-size:clamp(24px,2.4vw,32px);line-height:1.25;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink)}
+.facts div{padding:16px;border-right:1px solid var(--rule)}.facts div:last-child{border:0}
+.facts b{font-family:"Barlow Condensed";font-weight:800;font-size:44px;display:block;line-height:1;color:var(--aero)}
+.socis{margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border:2px dashed var(--mag);padding:28px 32px;background:#fbfcf7}
+.socis h3{font-family:"Barlow Condensed";font-weight:800;font-size:34px;text-transform:uppercase;color:var(--mag)}
+footer{border-top:2px solid var(--ink);padding:36px 0 56px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media (max-width:960px){nav.main{display:none}.legend{position:relative;right:auto;top:auto;width:auto;margin:16px}.chart{height:auto;min-height:0}.chart svg.map{position:relative;height:420px}.cartouche{position:relative;left:auto;top:auto;margin:16px;max-width:none}.notam{grid-template-columns:1fr;gap:4px}.notam .loc{text-align:left}.sheets{grid-template-columns:1fr 1fr}.club{grid-template-columns:1fr}}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;place-items:center;cursor:pointer;flex:none}.menu svg{width:24px;height:24px}
+@media (max-width:600px){header .lang,.margin .lang{display:none}.menu{display:grid}header,.margin .wrap{gap:10px!important}header .btn,.margin .btn{padding:8px 12px;font-size:14px;margin-left:auto;white-space:nowrap}.brand{font-size:16px!important}.brand span{display:none}}
+</style>
+</head>
+<body>
+<header class="margin">
+<div class="wrap">
+<a class="brand" href="#"><img src="img/logo-mark.png" alt="">Club Velers Collserola</a>
+<nav class="main" aria-label="Principal"><a href="#">Vent</a><a href="#notam">Calendari</a><a href="#fulls">Galeries</a><a href="#club">El club</a><a href="#">On volem</a><a href="#">Tècnica</a><a href="#">Contacte</a></nav>
+<div class="lang"><a href="#" aria-current="true">CA</a><a href="#">ES</a><a href="#">EN</a><a href="#">DE</a></div>
+<a class="btn solid" href="#socis">Àrea de socis</a><button class="menu" aria-label="Obre el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="ruler" aria-hidden="true"></div>
+</header>
+
+<div class="chart">
+<svg class="map" id="map" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema de la serra de Collserola amb les zones de vol de Xiprers i Pedrera, l’Observatori Fabra i Barcelona fins al mar">
+<defs>
+<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H18M0 0V18" stroke="#d6c47c" stroke-width="1"/></pattern>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 0V8" stroke="#a3155f" stroke-width="1.4"/></pattern>
+</defs>
+<rect width="1400" height="800" fill="#eef0e4"/>
+<g stroke="#1b4b94" stroke-opacity=".18" stroke-width="1"><path d="M0 200H1400M0 400H1400M0 600H1400M350 0V800M700 0V800M1050 0V800"/></g>
+<polygon points="380,800 420,640 760,500 1180,320 1400,280 1400,470 600,800" fill="url(#grid)"/>
+<polygon points="380,800 420,640 760,500 1180,320 1400,280 1400,470 600,800" fill="#efe2a6" fill-opacity=".55"/>
+<polygon points="600,800 1400,470 1400,800" fill="#c3deea"/>
+<g fill="none" stroke="#1b4b94"><path d="M600 800L1400 470" stroke-width="2"/><path d="M660 800L1400 495" stroke-dasharray="6 6" stroke-opacity=".5"/><path d="M740 800L1400 528" stroke-dasharray="2 6" stroke-opacity=".5"/></g>
+<text x="1180" y="690" fill="#1b4b94" font-family="Barlow Condensed" font-weight="600" font-size="22" letter-spacing="6" transform="rotate(-22 1180 690)">MAR MEDITERRÀNIA</text>
+<text x="930" y="560" fill="#7a6a26" font-family="Barlow Condensed" font-weight="700" font-size="30" letter-spacing="10" transform="rotate(-22 930 560)">BARCELONA</text>
+<g id="contours"></g>
+<path d="M300 560 C 480 500, 560 470, 700 420 S 980 300, 1120 250" fill="none" stroke="#8a5a2b" stroke-width="2.2" stroke-dasharray="10 5"/>
+<text x="930" y="300" fill="#8a5a2b" font-family="Barlow Condensed" font-weight="600" font-size="15" letter-spacing="2" transform="rotate(-20 930 300)">CRTA. DE LES AIGÜES</text>
+<!-- flight zones -->
+<g id="zones">
+<ellipse cx="650" cy="420" rx="70" ry="36" fill="url(#hatch)" fill-opacity=".35" stroke="#a3155f" stroke-width="2.5" stroke-dasharray="12 5" transform="rotate(-20 650 420)"/>
+<ellipse cx="835" cy="352" rx="62" ry="32" fill="url(#hatch)" fill-opacity=".35" stroke="#a3155f" stroke-width="2.5" stroke-dasharray="12 5" transform="rotate(-20 835 352)"/>
+<g font-family="Barlow Condensed" font-weight="800" fill="#a3155f"><text x="560" y="482" font-size="26">XIPRERS</text><text x="560" y="502" font-size="14" font-weight="600">VELERS DE VESSANT R/C</text><text x="800" y="412" font-size="26">PEDRERA</text><text x="800" y="432" font-size="14" font-weight="600">VELERS DE VESSANT R/C</text></g>
+</g>
+<!-- Fabra station + wind barb -->
+<g transform="translate(470 470)"><circle r="9" fill="#fff" stroke="#1b4b94" stroke-width="3"/><circle r="3" fill="#1b4b94"/>
+<g stroke="#1b4b94" stroke-width="3" stroke-linecap="round"><line x1="-9" y1="0" x2="-78" y2="0"/><line x1="-78" y1="0" x2="-90" y2="-24"/><line x1="-66" y1="0" x2="-72" y2="-12"/></g>
+<text x="-10" y="34" font-family="Barlow Condensed" font-weight="700" font-size="16" fill="#1b4b94" text-anchor="middle">OBS. FABRA</text><text x="-10" y="52" font-family="Barlow Condensed" font-weight="600" font-size="14" fill="#1b4b94" text-anchor="middle">273° / 15 KT</text></g>
+<!-- tower + summit -->
+<g transform="translate(560 330)" fill="#1d2a24"><path d="M-9 10 L0 -16 L9 10" fill="none" stroke="#1d2a24" stroke-width="2.5"/><circle cy="-20" r="3"/><text x="14" y="0" font-family="Barlow Condensed" font-weight="700" font-size="15">TORRE DE COLLSEROLA</text><text x="14" y="16" font-family="Barlow Condensed" font-weight="600" font-size="13">OBST 288 m</text></g>
+<g transform="translate(760 286)" fill="#1d2a24"><path d="M0 -8 L7 6 L-7 6Z"/><text x="12" y="4" font-family="Barlow Condensed" font-weight="700" font-size="15">TIBIDABO 512</text></g>
+<!-- seu social -->
+<g transform="translate(700 600)"><rect x="-8" y="-8" width="16" height="16" fill="#fff" stroke="#1d2a24" stroke-width="2.5"/><text x="14" y="5" font-family="Barlow Condensed" font-weight="700" font-size="15" fill="#1d2a24">SEU SOCIAL</text></g>
+<!-- compass rose -->
+<g transform="translate(200 250)" fill="none" stroke="#1b4b94"><circle r="78" stroke-width="1.5"/><circle r="64" stroke-dasharray="1 4" stroke-width="6" stroke-opacity=".6"/><path d="M0 -96V96M-96 0H96" stroke-width="1"/><path d="M0 -84 L8 0 L0 84 L-8 0Z" fill="#1b4b94" fill-opacity=".85" stroke="none"/><text y="-104" text-anchor="middle" fill="#1b4b94" stroke="none" font-family="Barlow Condensed" font-weight="800" font-size="18">N</text></g>
+<g font-family="Barlow Condensed" font-weight="600" font-size="13" fill="#1d2a24" letter-spacing="2"><text x="40" y="780">ESQUEMA · NO APTE PER A NAVEGACIÓ</text></g>
+</svg>
+<div class="cartouche">
+<h1>Carta de vol de Collserola</h1>
+<p>Club de vol silenciós amb velers de vessant R/C. Volem sobre Barcelona des del 1985.</p>
+<div class="cond"><span>134 socis</span><span>2 zones de vol</span><span>Fundat 1985</span></div>
+</div>
+<aside class="legend" aria-label="Condicions ara">
+<h2><span>Condicions ara</span><span class="small">18:40</span></h2>
+<p class="verdict">No es vola</p>
+<p class="small">Observatori Fabra · fa 2 minuts · dades de mostra</p>
+<dl><dt>Vent</dt><dd>273° oest · 7,6 m/s (15 kt)</dd><dt>Temp.</dt><dd>8,4 °C</dd><dt>Pròxim</dt><dd>Calendari 2027 aviat</dd></dl>
+<ul>
+<li><svg class="sym" viewBox="0 0 22 22"><ellipse cx="11" cy="11" rx="9" ry="6" fill="url(#hatch)" stroke="#a3155f" stroke-width="2" stroke-dasharray="4 2"/></svg>Zona de vol de vessant</li>
+<li><svg class="sym" viewBox="0 0 22 22"><circle cx="11" cy="11" r="6" fill="#fff" stroke="#1b4b94" stroke-width="2.5"/><circle cx="11" cy="11" r="2" fill="#1b4b94"/></svg>Estació meteorològica</li>
+<li><svg class="sym" viewBox="0 0 22 22"><rect x="5" y="5" width="12" height="12" fill="#fff" stroke="#1d2a24" stroke-width="2.5"/></svg>Seu social</li>
+</ul>
+<p style="margin-top:14px"><a class="btn" href="#">Previsió 7 dies</a></p>
+</aside>
+</div>
+
+<main>
+<section id="notam"><div class="wrap">
+<h2 class="sec">NOTAM · Avisos als pilots</h2>
+<p class="sub">El calendari de la temporada 2026. Cada dijous i dilluns, reunió a la seu social, oberta a tothom.</p>
+<div class="notams">
+<div class="notam past"><span class="id">CVC 01/26</span><time>22 mar</time><div><h3>46è Trofeu del Bacallà</h3><p>11 h · Bufi d’on bufi</p></div><span class="loc">Xiprers</span></div>
+<div class="notam past"><span class="id">CVC 02/26</span><time>17 maig</time><div><h3>Copa Ocelot Open 1,5</h3><p>L’F3F més divertit · 16 h · obert a tots els clubs</p></div><span class="loc">Pass. de les Aigües</span></div>
+<div class="notam past"><span class="id">CVC 03/26</span><time>5–7 juny</time><div><h3>Trobada internacional</h3><p>Tres dies de grans velers</p></div><span class="loc">Alcover-Reus</span></div>
+<div class="notam past"><span class="id">CVC 04/26</span><time>17–23 ag</time><div><h3>49a Trobada social CVC</h3><p>Setmana de vol i lleure en família</p></div><span class="loc">La Cerdanya</span></div>
+<div class="notam past"><span class="id">CVC 05/26</span><time>20 set</time><div><h3>22è Trofeu Pepe Parreño</h3><p>Campionat social · berenar a vessant</p></div><span class="loc">Pass. de les Aigües</span></div>
+<div class="notam past"><span class="id">CVC 06/26</span><time>18 oct</time><div><h3>24è Vol sense límits</h3><p>17 h · xocolatada de fi de festa</p></div><span class="loc">Pedrera</span></div>
+</div>
+</div></section>
+
+<section id="fulls" style="padding-top:0"><div class="wrap">
+<h2 class="sec">Fulls de la carta</h2>
+<p class="sub">Les galeries, any per any. Fotos i vídeos pujats pels socis.</p>
+<div class="sheets">
+<a class="sheet" href="#"><img src="img/p11.jpg" alt="Veler a La Molina"><div><b>2026</b><span>La Molina</span></div></a>
+<a class="sheet" href="#"><img src="img/p01.jpg" alt="Socis davant la Torre de Collserola"><div><b>2025</b><span>Carta al cel · Bacallà · Itàlia +3</span></div></a>
+<a class="sheet" href="#"><img src="img/p06.jpg" alt="Trofeu del Bacallà 2024"><div><b>2024</b><span>Bacallà · Itàlia · Miquel Caminal +2</span></div></a>
+<a class="sheet" href="#"><img src="img/p22.jpg" alt="Velers dels anys vuitanta"><div><b>1980–</b><span>Històriques</span></div></a>
+</div>
+</div></section>
+
+<section id="club" style="padding-top:0"><div class="wrap">
+<div class="club">
+<div><h2 class="sec">El club</h2><p class="big">Fundat l’octubre de 1985 per un grup d’amics que portaven més de deu anys volant junts. Avui som el club de vol silenciós R/C més gran d’Europa.</p></div>
+<div><div class="facts"><div><b>1985</b>Fundació</div><div><b>134</b>Socis actius</div><div><b>10+</b>Concursos l’any</div></div>
+<p style="margin-top:20px">Formem part del Consell Consultiu del Parc de Collserola. Organitzem trobades per acostar el vol a persones amb discapacitat, amb ASPAYM i el Taller Sant Jordi.</p></div>
+</div>
+<div class="socis" id="socis"><div><h3>Àrea de socis</h3><p>Entra per pujar fotos i vídeos a la galeria de cada trobada.</p></div><div style="display:flex;gap:10px"><a class="btn solid" href="#">Entra</a><a class="btn" href="#">Fes-te soci</a></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Club Velers Collserola · Barcelona · <a href="mailto:cvc@clubvelerscollserola.cat">cvc@clubvelerscollserola.cat</a></span><span><a href="#">Instagram</a> · <a href="#">YouTube</a> · <a href="#">Privacitat</a> · <a href="#">Cookies</a> · <a href="#">Avís legal</a></span></div></footer>
+<script>
+// Contour lines along the Collserola ridge (schematic)
+const g=document.getElementById('contours'),A=[60,600],B=[1400,170];
+const fills=['#e3e8d0','#dbe2c4','#d2dbb6','#c8d3a8','#bdca9a','#b2c08c','#a6b67f','#9aab72'];
+function noise(t,k){return Math.sin(t*11+k*1.7)*22+Math.sin(t*29+k*2.3)*9+Math.sin(t*5.3+k)*26+Math.cos(t*47+k)*4}
+function path(w,k){const n=60,up=[],dn=[];const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+for(let i=0;i<=n;i++){const t=i/n,taper=Math.min(1,t*3.2)**.7*(1-.35*t)*(0.85+.25*Math.sin(t*7+k*.4)),cx=A[0]+dx*t,cy=A[1]+dy*t,wu=w*taper+noise(t,k),wd=w*.8*taper+noise(t+.3,k+1);up.push([cx+nx*wu,cy+ny*wu]);dn.push([cx-nx*wd,cy-ny*wd])}
+const pts=up.concat(dn.reverse());return 'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z'}
+fills.forEach((f,i)=>{g.insertAdjacentHTML('beforeend',`<path d="${path(260-i*31,i)}" fill="${f}" stroke="#7d8f62" stroke-width="${i%2?0.8:1.4}" stroke-opacity=".7"/>`)});
+</script>
+</body>
+</html>

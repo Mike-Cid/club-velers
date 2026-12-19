@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Ala entelada — Club Velers Collserola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#a6d8f5;--ink:#0f1f2c;--y:255 194 10;--r:226 58 34;--b:28 74 178;--balsa:#f6e2b8;--mx:50%;--my:30%}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--sky);font-size:18px;line-height:1.55}
+::selection{background:rgb(var(--y));color:var(--ink)}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",sans-serif;font-optical-sizing:auto}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+header{display:flex;align-items:center;gap:26px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:21px;text-decoration:none}
+.brand img{height:26px}
+nav.main{display:flex;gap:22px;margin-left:auto;font-weight:700;font-size:16px}
+nav.main a{text-decoration:none}nav.main a:hover{text-decoration:underline}
+.lang{display:flex;gap:8px;font-size:14px;font-weight:700}.lang a{text-decoration:none}.lang a[aria-current]{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;padding:11px 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn:hover{transform:translateY(-2px)}
+/* film = translucent covering over balsa ribs */
+.film{--c:var(--y);position:relative;background:
+ radial-gradient(420px circle at var(--mx) var(--my),rgb(255 255 255/.38),transparent 60%),
+ linear-gradient(115deg,transparent 0 40%,rgb(255 255 255/.10) 46%,transparent 52%),
+ rgb(var(--c)/.86);isolation:isolate}
+.film::before{content:"";position:absolute;inset:0;z-index:-1;background:
+ repeating-linear-gradient(90deg,transparent 0 calc(var(--rib,72px) - 3px),rgb(80 52 10/.28) calc(var(--rib,72px) - 3px) var(--rib,72px)),
+ linear-gradient(transparent calc(34% - 3px),rgb(80 52 10/.32) calc(34% - 3px) 34%,transparent 34%);mix-blend-mode:multiply;pointer-events:none}
+.film.r{--c:var(--r);color:#fff}.film.b{--c:var(--b);color:#fff}
+.film img{mix-blend-mode:multiply;filter:grayscale(.2) contrast(1.05)}
+/* the wing */
+.wing{display:grid;grid-template-columns:1.35fr 1fr .9fr;min-height:min(68vh,640px);margin-top:8px;
+ clip-path:polygon(0 18%,6% 2%,94% 2%,100% 16%,100% 100%,0 100%);border-radius:0 0 14px 14px;
+ filter:drop-shadow(0 30px 40px rgb(15 31 44/.28))}
+.bay{padding:clamp(70px,9vw,120px) clamp(22px,3vw,44px) 36px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;border-left:6px solid var(--balsa)}
+.bay:first-child{border-left:0}
+.bay h1{font-size:clamp(48px,6.4vw,96px);line-height:.92;font-weight:800;font-variation-settings:"wdth" 80;letter-spacing:-.03em;text-wrap:balance}
+.bay .lede{max-width:34ch;font-size:19px}
+.bay h2{font-size:clamp(22px,2vw,28px);font-weight:700}
+.verdict{font-family:"Bricolage Grotesque";font-size:clamp(44px,4.6vw,68px);font-weight:800;line-height:.95;font-variation-settings:"wdth" 78}
+.wind{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 26px;font-variant-numeric:tabular-nums}
+.wind b{font-family:"Bricolage Grotesque";font-size:30px;font-weight:700;display:block;line-height:1.1}
+.wind span{font-size:14px}
+.sites{font-size:15px}
+.photo-bay{position:relative;overflow:hidden;padding:0}
+.photo-bay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-bay .in{position:relative;margin-top:auto;padding:36px clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:12px;background:linear-gradient(transparent,rgb(var(--b)/.9) 30%)}
+.btn.light{background:#fff;color:rgb(var(--b))}
+.spar-note{display:flex;justify-content:space-between;font-size:14px;padding:12px 4px 0;font-weight:700}
+section{padding:clamp(64px,8vw,110px) 0}
+h2.sec{font-size:clamp(40px,5vw,72px);font-weight:800;font-variation-settings:"wdth" 80;letter-spacing:-.03em;line-height:.95;margin-bottom:30px}
+/* calendar as ribs */
+.ribs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 48px}
+.ev{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.ev svg{width:150px;height:auto}
+.ev h3{font-size:22px;font-weight:700;line-height:1.15}
+.ev p{font-size:16px}
+/* galleries: film peels off on hover */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal a{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:12px;text-decoration:none}
+.gal a:nth-child(2n){margin-top:48px}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .veil{position:absolute;inset:0;background:rgb(var(--c)/.78);mix-blend-mode:multiply;transition:clip-path .9s cubic-bezier(.16,1,.3,1);clip-path:inset(0 0 0 0)}
+.gal a:hover .veil,.gal a:focus-visible .veil{clip-path:inset(0 0 0 100%)}
+.gal span{position:absolute;left:12px;bottom:12px;right:12px;background:#fff;padding:8px 12px;border-radius:10px;font-weight:700;font-size:15px}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden}
+.zones .film{padding:40px}
+.zones h3{font-size:44px;font-weight:800;font-variation-settings:"wdth" 80}
+.club{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:end}
+.club p.big{font-family:"Bricolage Grotesque";font-size:clamp(26px,2.7vw,38px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
+footer.film{--rib:96px;padding:56px 0 72px;margin-top:40px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer ul{list-style:none;padding:0;line-height:1.9}
+footer h4{font-size:14px;margin-bottom:6px}
+.note{font-size:14px;font-style:italic}
+@media (max-width:960px){nav.main{display:none}.wing{grid-template-columns:1fr;clip-path:none;border-radius:16px}.bay{border-left:0;border-top:6px solid var(--balsa);padding:36px 22px}.photo-bay{min-height:360px}.ribs,.zones,.club,footer .wrap{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;place-items:center;cursor:pointer;flex:none}.menu svg{width:24px;height:24px}
+@media (max-width:600px){header .lang,.margin .lang{display:none}.menu{display:grid}header,.margin .wrap{gap:10px!important}header .btn,.margin .btn{padding:8px 12px;font-size:14px;margin-left:auto;white-space:nowrap}.brand{font-size:16px!important}.brand span{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="#"><img src="img/logo-mark.png" alt="">Club Velers Collserola</a>
+<nav class="main" aria-label="Principal"><a href="#">Vent</a><a href="#cal">Calendari</a><a href="#gal">Galeries</a><a href="#zones">On volem</a><a href="#club">El club</a><a href="#">Tècnica</a><a href="#">Contacte</a></nav>
+<div class="lang"><a href="#" aria-current="true">CA</a><a href="#">ES</a><a href="#">EN</a><a href="#">DE</a></div>
+<a class="btn" href="#">Àrea de socis</a><button class="menu" aria-label="Obre el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<div class="wing" id="wing">
+<div class="bay film">
+<h1>Volem sobre Barcelona des del 1985.</h1>
+<p class="lede">El club de vol silenciós R/C més gran d’Europa. Velers de vessant a la serra de Collserola.</p>
+</div>
+<div class="bay film r" aria-label="Condicions ara">
+<h2>Avui a Collserola</h2>
+<p class="verdict">No es vola</p>
+<div class="wind"><div><b>7,6</b><span>m/s</span></div><div><b>273°</b><span>oest</span></div><div><b>8,4°</b><span>Fabra</span></div></div>
+<p class="sites">Xiprers i Pedrera · actualitzat fa 2 min <span class="note">(mostra)</span></p>
+</div>
+<div class="bay film b photo-bay">
+<img src="img/p09.jpg" alt="Un soci llança un veler a mà des del vessant">
+<div class="in"><h2>Àrea de socis</h2><p>Puja les fotos i els vídeos de la teva volada.</p><div><a class="btn light" href="#">Entra i puja fotos</a></div></div>
+</div>
+</div>
+<div class="spar-note"><span>Fundat l’octubre de 1985</span><span>134 socis</span><span>Xiprers · Pedrera</span></div>
+</div>
+
+<main>
+<section id="cal"><div class="wrap">
+<h2 class="sec">Temporada 2026</h2>
+<div class="ribs" id="ribs"></div>
+<p style="margin-top:34px;font-weight:700">Cada dijous i dilluns, reunió a la seu social, oberta a tothom. El calendari 2027 es publicarà aviat.</p>
+</div></section>
+
+<section id="gal" style="padding-top:0"><div class="wrap">
+<h2 class="sec">Galeries</h2>
+<div class="gal">
+<a href="#" style="--c:var(--y)"><img src="img/p11.jpg" alt="Veler a La Molina"><i class="veil"></i><span>La Molina 2026</span></a>
+<a href="#" style="--c:var(--r)"><img src="img/p01.jpg" alt="Socis davant la Torre de Collserola"><i class="veil"></i><span>40 anys · Carta al cel</span></a>
+<a href="#" style="--c:var(--b)"><img src="img/p06.jpg" alt="Guanyadors del Bacallà"><i class="veil"></i><span>Campionat Bacallà 2025</span></a>
+<a href="#" style="--c:var(--y)"><img src="img/p22.jpg" alt="Velers dels anys vuitanta"><i class="veil"></i><span>Històriques</span></a>
+</div>
+</div></section>
+
+<section id="zones" style="padding-top:0"><div class="wrap">
+<h2 class="sec">On volem</h2>
+<div class="zones">
+<div class="film"><h3>Xiprers</h3><p>Vessant de la serra de Collserola, al Passeig de les Aigües. Ús exclusiu de velers de vessant de radiocontrol.</p></div>
+<div class="film r"><h3>Pedrera</h3><p>Ús exclusiu de velers de vessant de radiocontrol. Aquí acaba la temporada amb el Vol sense límits.</p></div>
+</div>
+</div></section>
+
+<section id="club" style="padding-top:0"><div class="wrap club">
+<div><h2 class="sec">El club</h2><p class="big">Un grup d’amics que portaven deu anys volant junts va fundar el club l’octubre de 1985. Avui som 134 socis.</p></div>
+<p>Organitzem una desena de concursos i trobades l’any, per als socis, per als més joves i per a persones amb discapacitat, amb ASPAYM i el Taller Sant Jordi. Formem part del Consell Consultiu del Parc de Collserola.</p>
+</div></section>
+</main>
+
+<footer class="film b">
+<div class="wrap">
+<div><a class="brand" href="#"><img src="img/logo-mark.png" alt="">Club Velers Collserola</a><p style="margin-top:10px"><a href="mailto:cvc@clubvelerscollserola.cat">cvc@clubvelerscollserola.cat</a></p></div>
+<div><h4>Club</h4><ul><li><a href="#">Qui som</a></li><li><a href="#">On som</a></li><li><a href="#">Tècnica</a></li></ul></div>
+<div><h4>Xarxes</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="#">Privacitat</a></li><li><a href="#">Cookies</a></li><li><a href="#">Avís legal</a></li></ul></div>
+</div>
+</footer>
+<script>
+// the sun shines through the covering film, following the pointer
+document.addEventListener('pointermove',e=>{document.querySelectorAll('.film').forEach(f=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')})},{passive:true});
+// calendar: each event sits on a wing rib (airfoil with lightening holes)
+const rib=(d)=>`<svg viewBox="0 0 150 54" aria-hidden="true"><path d="M4 30 C 10 8, 50 2, 80 6 C 110 10, 135 20, 146 28 C 120 34, 70 44, 30 44 C 14 44, 4 40, 4 30Z" fill="#f6e2b8" stroke="#8a5a1c" stroke-width="2"/><circle cx="104" cy="24" r="6" fill="none" stroke="#8a5a1c" stroke-width="1.6"/><circle cx="124" cy="27" r="3.5" fill="none" stroke="#8a5a1c" stroke-width="1.4"/><line x1="96" y1="6" x2="96" y2="40" stroke="#8a5a1c" stroke-width="1.4"/><text x="48" y="31" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="15" fill="#0f1f2c">${d}</text></svg>`;
+const E=[['22 mar','46è Trofeu del Bacallà','Passeig de les Aigües · Xiprers · 11 h'],['17 maig','Copa Ocelot Open 1,5','L’F3F més divertit · obert a tots els clubs'],['5–7 juny','Trobada internacional','Alcover-Reus · tres dies de grans velers'],['17–23 ag','49a Trobada social CVC','Setmana de vol i lleure a la Cerdanya'],['20 set','22è Trofeu Pepe Parreño','Campionat social · berenar a vessant'],['18 oct','24è Vol sense límits','Pedrera · 17 h · xocolatada']];
+document.getElementById('ribs').innerHTML=E.map(e=>`<div class="ev">${rib(e[0])}<div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`).join('');
+</script>
+</body>
+</html>
