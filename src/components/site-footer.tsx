@@ -31,6 +31,7 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <ul>
           <li><a href={social.instagram} rel="noopener">Instagram</a></li>
           <li><a href={social.youtube} rel="noopener">YouTube</a></li>
+          <li><a href={social.facebook} rel="noopener">Facebook</a></li>
         </ul>
       </div>
       <div>

@@ -233,6 +233,7 @@ a.chip:hover, a.chip[aria-current="page"] { background: var(--ink); color: var(-
 
 /* long-form content (club, legal) */
 .prose { max-width: 62ch; }
+.prose.wide { max-width: none; }
 .prose p, .prose li { text-wrap: pretty; }
 .prose h2 { text-wrap: balance; font-size: clamp(28px, 3vw, 40px); font-weight: 850; font-stretch: 72%; letter-spacing: -0.02em; line-height: 1; margin: 48px 0 14px; }
 .prose h3 { text-wrap: balance; font-size: 21px; font-weight: 750; margin: 28px 0 8px; }
@@ -384,3 +385,6 @@ ul.admin-media { list-style: none; padding: 0; }
 .forecast-note .fly { width: 20px; height: 20px; font-size: 11px; }
 
 .embed { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: var(--wash); }
+.embed-timeline-only { position: relative; }
+.embed-timeline-only .embed { display: block; }
+.embed-timeline-only::after { content: ""; position: absolute; inset: 0 0 72px; }

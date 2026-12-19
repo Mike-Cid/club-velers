@@ -34,7 +34,7 @@ async function LegalDoc({ params }: { params: PageProps<"/[lang]/legal/[doc]">["
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="prose" lang={lang === "es" ? undefined : "es"} dangerouslySetInnerHTML={{ __html: pages[lang][key] }} />
+          <div className="prose wide" lang={lang === "es" ? undefined : "es"} dangerouslySetInnerHTML={{ __html: pages[lang][key] }} />
         </div>
       </section>
     </>

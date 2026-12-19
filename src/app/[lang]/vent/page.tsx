@@ -36,8 +36,10 @@ export default async function WindPage({ params }: PageProps<"/[lang]/vent">) {
             <ForecastTable lang={lang} t={t} />
           </Suspense>
           <p style={{ margin: "40px 0 12px" }}>{t.forecastIntro}</p>
-          {/* Not interactive, so the wheel and touch scroll the page instead of zooming the map. */}
-          <iframe className="embed" src={WINDY} title="Windy" loading="lazy" tabIndex={-1} style={{ pointerEvents: "none" }} />
+          {/* Only the timeline strip at the bottom takes input: the map itself stays fixed, so the wheel and touch scroll the page. */}
+          <div className="embed-timeline-only">
+            <iframe className="embed" src={WINDY} title="Windy" loading="lazy" tabIndex={-1} />
+          </div>
           <p style={{ marginTop: 16 }}>
             <a href="https://www.windfinder.com/forecast/barceloneta" rel="noopener nofollow">{t.windfinder}</a>
           </p>

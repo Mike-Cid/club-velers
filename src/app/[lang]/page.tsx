@@ -67,12 +67,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <div className="where">
             <figure>
               <div className="photo-frame"><img src="/images/xiprers.webp" alt="" width={800} height={600} loading="lazy" /></div>
-              <h3>Xiprers</h3>
+              <h3>{home.siteXiprers}</h3>
               <p>{home.siteNote}</p>
             </figure>
             <figure>
               <div className="photo-frame"><img src="/images/pedrera.webp" alt="" width={800} height={600} loading="lazy" /></div>
-              <h3>Pedrera</h3>
+              <h3>{home.sitePedrera}</h3>
               <p>{home.siteNote}</p>
             </figure>
             <figure>

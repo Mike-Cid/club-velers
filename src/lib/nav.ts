@@ -14,5 +14,6 @@ export const social = {
   email: "cvc@clubvelerscollserola.cat",
   instagram: "https://www.instagram.com/clubvelerscollserola/",
   youtube: "https://www.youtube.com/@clubvelerscollserola9684",
+  facebook: "https://www.facebook.com/groups/httpswww.clubvelerscollserola.org",
   seatMap: "https://maps.app.goo.gl/WCuPxphwAStHgBA76",
 };
