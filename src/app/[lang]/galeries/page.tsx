@@ -5,6 +5,7 @@ import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { listGalleries } from "@/lib/galleries";
 import { GalleryTile } from "@/components/gallery-tile";
+import { ScrollToHash } from "@/components/scroll-to-hash";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/galeries">): Promise<Metadata> {
   const { lang } = await params;
@@ -39,6 +40,8 @@ async function GalleryIndex({ lang, dict }: { lang: Locale; dict: Dictionary }) 
           </div>
         </section>
       )}
+      {/* Coming back from a gallery (#y2024) lands on its year once the sections exist. */}
+      <ScrollToHash />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { type PointerEvent as ReactPointerEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { format } from "@/i18n/format";
 import type { GalleryItem, YoutubeClip } from "@/lib/galleries";
@@ -28,9 +28,84 @@ function PlayBadge({ label }: { label: string }) {
   );
 }
 
+const ZOOM = 2.5;
+const DOUBLE_TAP_MS = 300;
+
+/** Keeps the zoomed photo covering the stage: it can move until an edge of the picture shows, no further. */
+function clampPan(img: HTMLImageElement, x: number, y: number) {
+  // The element fills the stage and object-fit: contain letterboxes the picture inside it.
+  const fit = Math.min(img.offsetWidth / img.naturalWidth, img.offsetHeight / img.naturalHeight);
+  const maxX = Math.max(0, (img.naturalWidth * fit * ZOOM - img.offsetWidth) / 2);
+  const maxY = Math.max(0, (img.naturalHeight * fit * ZOOM - img.offsetHeight) / 2);
+  return { x: Math.max(-maxX, Math.min(maxX, x)), y: Math.max(-maxY, Math.min(maxY, y)) };
+}
+
+/** A double click or double tap zooms in on that point, dragging moves around, and another double zooms out. */
+function ZoomablePhoto({ entry, title }: { entry: GalleryItem; title: string }) {
+  const [loaded, setLoaded] = useState(false);
+  const [pan, setPan] = useState<{ x: number; y: number } | null>(null); // null while not zoomed
+  const [dragging, setDragging] = useState(false);
+  const gesture = useRef({ startX: 0, startY: 0, panX: 0, panY: 0, lastTap: 0 });
+
+  function down(e: ReactPointerEvent<HTMLImageElement>) {
+    Object.assign(gesture.current, { startX: e.clientX, startY: e.clientY, panX: pan?.x ?? 0, panY: pan?.y ?? 0 });
+    if (!pan) return; // Not zoomed: the stage's swipe takes the gesture.
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDragging(true);
+  }
+
+  function move(e: ReactPointerEvent<HTMLImageElement>) {
+    if (!dragging) return;
+    const g = gesture.current;
+    setPan(clampPan(e.currentTarget, g.panX + e.clientX - g.startX, g.panY + e.clientY - g.startY));
+  }
+
+  function up(e: ReactPointerEvent<HTMLImageElement>) {
+    const g = gesture.current;
+    if (pan) e.stopPropagation();
+    setDragging(false);
+    if (Math.hypot(e.clientX - g.startX, e.clientY - g.startY) > 10) return; // a drag, not a tap
+    if (e.timeStamp - g.lastTap > DOUBLE_TAP_MS) {
+      g.lastTap = e.timeStamp;
+      return;
+    }
+    g.lastTap = 0;
+    if (pan) {
+      setPan(null);
+      return;
+    }
+    // Zoom around the tapped point: it stays under the finger or cursor.
+    const box = e.currentTarget.getBoundingClientRect();
+    const dx = e.clientX - box.left - box.width / 2;
+    const dy = e.clientY - box.top - box.height / 2;
+    setPan(clampPan(e.currentTarget, dx * (1 - ZOOM), dy * (1 - ZOOM)));
+  }
+
+  return (
+    <>
+      <img className="lq" src={entry.thumb} alt="" aria-hidden="true" style={{ backgroundImage: `url(${entry.lqip})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center" }} />
+      <img
+        className={`hi${loaded ? " loaded" : ""}${pan ? " zoomed" : ""}${dragging ? " panning" : ""}`}
+        style={pan ? { transform: `translate(${pan.x}px, ${pan.y}px) scale(${ZOOM})` } : undefined}
+        src={entry.display}
+        alt={title}
+        width={entry.width}
+        height={entry.height}
+        onLoad={() => setLoaded(true)}
+        decoding="async"
+        draggable={false}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={() => setDragging(false)}
+      />
+    </>
+  );
+}
+
 /** Progressive image: blurred placeholder → thumb (cached) → display variant. */
 function Stage({ entry, title, t }: { entry: Entry; title: string; t: Dictionary["viewer"] }) {
-  const [loaded, setLoaded] = useState(false);
   if (entry.source === "youtube") {
     return (
       <iframe
@@ -43,12 +118,12 @@ function Stage({ entry, title, t }: { entry: Entry; title: string; t: Dictionary
   if (entry.kind === "video") {
     return <video src={entry.video ?? undefined} poster={entry.display} controls autoPlay playsInline preload="none" aria-label={t.play} />;
   }
-  return (
-    <>
-      <img className="lq" src={entry.thumb} alt="" aria-hidden="true" style={{ backgroundImage: `url(${entry.lqip})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center" }} />
-      <img className={`hi${loaded ? " loaded" : ""}`} src={entry.display} alt={title} width={entry.width} height={entry.height} onLoad={() => setLoaded(true)} decoding="async" />
-    </>
-  );
+  return <ZoomablePhoto entry={entry} title={title} />;
+}
+
+/** The members' buttons under the open item. `close` arrives as a prop so it is only ever called from their handlers, not while rendering. */
+function ActionsRow({ render, target, close }: { render: NonNullable<Props["actions"]>; target: ActionTarget; close: () => void }) {
+  return <div className="viewer-actions-row">{render(target, close)}</div>;
 }
 
 export function GalleryViewer({ items, youtube, title, t, tg, actions }: Props) {
@@ -81,10 +156,9 @@ export function GalleryViewer({ items, youtube, title, t, tg, actions }: Props) 
 
   return (
     <>
-      <div className="justified">
+      <div className="media-columns">
         {entries.map((entry, i) => {
-          // Tiles stay between 3:4 and 2:1, so a vertical shot is never a sliver beside a landscape one; the viewer shows it whole.
-          const ratio = Math.min(Math.max(entry.source === "youtube" ? 16 / 9 : entry.width / entry.height, 3 / 4), 2);
+          const ratio = entry.source === "youtube" ? 16 / 9 : entry.width / entry.height;
           const thumb = entry.source === "youtube" ? youtubeThumb(entry.id) : entry.thumb;
           const isVideo = entry.source === "youtube" || entry.kind === "video";
           return (
@@ -148,7 +222,7 @@ export function GalleryViewer({ items, youtube, title, t, tg, actions }: Props) 
               {current.uploaderName && <span>{format(tg.uploadedBy, { name: current.uploaderName })}</span>}
               {current.badge && <b>{current.badge}</b>}
             </div>
-            {actions && target && <div className="viewer-actions-row">{actions(target, close)}</div>}
+            {actions && target && <ActionsRow render={actions} target={target} close={close} />}
           </div>
         )}
       </dialog>

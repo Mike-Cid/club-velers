@@ -14,15 +14,19 @@ type GalleryEvent = { title: string; category: Category; year: number | null };
 
 const fullTitle = (event: GalleryEvent) => (event.year ? `${event.title} ${event.year}` : event.title);
 
-/** Breadcrumb label and back link for the section the gallery belongs to. */
+/** Breadcrumb label and back link for the section the gallery belongs to; `index` opens the galleries page on that section. */
 function sectionLink(event: GalleryEvent, lang: Locale, t: Dictionary["galleries"]) {
   switch (event.category) {
-    case "year":
-      return { label: String(event.year), href: `/${lang}/galeries#y${event.year}` };
-    case "historiques":
-      return { label: t.historic, href: `/${lang}/galeries#historiques` };
+    case "year": {
+      const href = `/${lang}/galeries#y${event.year}`;
+      return { label: String(event.year), href, index: href };
+    }
+    case "historiques": {
+      const href = `/${lang}/galeries#historiques`;
+      return { label: t.historic, href, index: href };
+    }
     case "tecnica":
-      return { label: t.technical, href: `/${lang}/tecnica` };
+      return { label: t.technical, href: `/${lang}/tecnica`, index: `/${lang}/galeries` };
   }
 }
 
@@ -63,7 +67,7 @@ async function Gallery({ params }: { params: Params }) {
       <div className="sky">
         <div className="wrap page-head">
           <p className="crumb">
-            <Link href={`/${lang}/galeries`}>{t.title}</Link> / <Link href={parent.href}>{parent.label}</Link>
+            <Link href={parent.index}>{t.title}</Link> / <Link href={parent.href}>{parent.label}</Link>
           </p>
           <h1 className="page-title">{event.title}</h1>
         </div>
