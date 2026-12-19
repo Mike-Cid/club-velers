@@ -97,13 +97,14 @@ a.chip:hover, a.chip[aria-current="page"] { background: var(--ink); color: var(-
 .lang a[aria-current="true"] { background: var(--ink); color: var(--bft); }
 .menu-toggle { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; place-items: center; cursor: pointer; flex: none; }
 .menu-toggle svg { width: 24px; height: 24px; }
-.mobile-nav { display: none; }
+.mobile-nav, .site-header .gallery-btn { display: none; }
 
 @media (max-width: 960px) {
   .main-nav, .site-header .lang { display: none; }
   .menu-toggle { display: grid; }
   .site-header { gap: 12px; }
-  .site-header .members-btn { margin-left: auto; padding: 8px 13px; font-size: 14px; }
+  .site-header .members-btn { display: none; }
+  .site-header .gallery-btn { display: inline-flex; margin-left: auto; padding: 8px 13px; font-size: 14px; }
   .mobile-nav[data-open="true"] { display: block; border-bottom: 1px solid var(--line); padding: 8px 0 20px; }
   .mobile-nav ul { list-style: none; padding: 0; }
   .mobile-nav li a { display: block; padding: 12px 0; font-size: 26px; font-weight: 800; font-stretch: 75%; text-decoration: none; border-bottom: 1px solid var(--line); }
@@ -209,12 +210,15 @@ a.chip:hover, a.chip[aria-current="page"] { background: var(--ink); color: var(-
 @media (max-width: 900px) { .club-grid { grid-template-columns: 1fr; gap: 24px; } }
 
 /* members panel */
-.members-panel { background: var(--ink); color: var(--pale); border-radius: 18px; padding: clamp(28px, 4vw, 56px); display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
-.members-panel h2 { color: var(--bft); margin-bottom: 10px; }
-.members-panel p { max-width: 52ch; }
-.members-panel .btn { border-color: var(--bft); color: var(--bft); }
-.members-panel .btn.solid { background: var(--bft); color: var(--ink); }
-.members-panel :focus-visible { outline-color: var(--bft); }
+.contact-panel { background: var(--ink); color: var(--pale); border-radius: 18px; padding: clamp(28px, 4vw, 56px); display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+.contact-panel h2 { color: var(--bft); margin-bottom: 10px; }
+.contact-panel p { max-width: 52ch; }
+.contact-panel .btn { border-color: var(--bft); color: var(--bft); }
+.contact-panel .btn.solid { background: var(--bft); color: var(--ink); }
+.contact-panel :focus-visible { outline-color: var(--bft); }
+.members-strip { display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; flex-wrap: wrap; margin-top: 18px; padding: 0 clamp(4px, 1vw, 12px); font-size: 15px; }
+.members-strip p { max-width: 70ch; }
+.members-strip .btn { padding: 8px 14px; font-size: 14px; }
 
 /* ---------- footer ---------- */
 .site-footer { padding-block: 48px 64px; border-top: 1px solid var(--line); font-size: 15px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; }

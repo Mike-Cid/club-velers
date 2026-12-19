@@ -101,17 +101,21 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="section tight" aria-labelledby="members">
+      <section className="section tight" aria-labelledby="contact">
         <div className="wrap">
-          <div className="members-panel">
+          <div className="contact-panel">
             <div>
-              <h2 id="members" className="section-title">{home.membersTitle}</h2>
-              <p>{home.membersText}</p>
+              <h2 id="contact" className="section-title">{home.contactTitle}</h2>
+              <p>{dict.contact.intro}</p>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <Link className="btn solid" href={`/${lang}/socis`}>{home.membersEnter}</Link>
-              <Link className="btn" href={`/${lang}/socis`}>{home.membersUpload}</Link>
+              <Link className="btn solid" href={`/${lang}/contacte`}>{home.contactCta}</Link>
+              <a className="btn" href={`mailto:${social.email}`}>{social.email}</a>
             </div>
+          </div>
+          <div className="members-strip">
+            <p><b>{home.membersTitle}.</b> {home.membersText}</p>
+            <Link className="btn" href={`/${lang}/socis`}>{home.membersEnter}</Link>
           </div>
         </div>
       </section>

@@ -118,10 +118,11 @@
       }
     ],
     "moreAboutClub": "Més sobre el club",
+    "contactTitle": "Vols volar amb nosaltres?",
+    "contactCta": "Contacta",
     "membersTitle": "Àrea de socis",
     "membersText": "Puja les fotos i els vídeos de la teva última volada. Apareixeran a la galeria de l’esdeveniment amb el teu nom.",
     "membersEnter": "Entra",
-    "membersUpload": "Puja fotos",
     "upcoming": "Properes cites",
     "recent": "Darreres cites"
   },

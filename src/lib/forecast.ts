@@ -1,6 +1,6 @@
 import "server-only";
 import { bandForForce, beaufortForce, type Band } from "./beaufort";
-import { zoneForDirection } from "./wind";
+import { zoneForDirection } from "./zones";
 
 /** Between Xiprers and the Pedrera, on the Collserola ridge. */
 const LATITUDE = 41.41;

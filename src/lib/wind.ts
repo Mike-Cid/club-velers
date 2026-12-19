@@ -1,5 +1,6 @@
 import "server-only";
 import { bandForForce, beaufortForce, cardinalFor, type Band, type Cardinal } from "./beaufort";
+import { zoneForDirection } from "./zones";
 
 export type WindReading = {
   degrees: number;
@@ -12,15 +13,6 @@ export type WindReading = {
   force: number;
   band: Band;
 };
-
-/** The club's rule: the slope in use depends only on where the wind comes from. */
-const ZONES = [
-  { name: "Xiprers", from: 200, to: 260 },
-  { name: "Pedrera", from: 90, to: 155 },
-];
-
-export const zoneForDirection = (degrees: number) =>
-  ZONES.find(({ from, to }) => degrees >= from && degrees <= to)?.name ?? null;
 
 /** Weathercloud "device stats": each `*_current` value is [unix time, value]. */
 type StationStats = {

@@ -118,10 +118,11 @@
       }
     ],
     "moreAboutClub": "More about the club",
+    "contactTitle": "Want to fly with us?",
+    "contactCta": "Get in touch",
     "membersTitle": "Members' area",
     "membersText": "Upload the photos and videos from your latest flight. They will appear in the event gallery with your name.",
     "membersEnter": "Log in",
-    "membersUpload": "Upload photos",
     "upcoming": "Coming up",
     "recent": "Most recent"
   },

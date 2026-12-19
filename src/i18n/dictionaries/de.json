@@ -118,10 +118,11 @@
       }
     ],
     "moreAboutClub": "Mehr über den Club",
+    "contactTitle": "Willst du mit uns fliegen?",
+    "contactCta": "Kontakt aufnehmen",
     "membersTitle": "Mitgliederbereich",
     "membersText": "Lade die Fotos und Videos von deinem letzten Flug hoch. Sie erscheinen mit deinem Namen in der Galerie der Veranstaltung.",
     "membersEnter": "Anmelden",
-    "membersUpload": "Fotos hochladen",
     "upcoming": "Demnächst",
     "recent": "Zuletzt"
   },

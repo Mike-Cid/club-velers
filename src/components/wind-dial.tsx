@@ -1,3 +1,5 @@
+import { ZONES } from "@/lib/zones";
+
 const TICKS = Array.from({ length: 36 }, (_, i) => i * 10);
 
 type Props = { degrees: number | null; speedLabel: string; label: string; cardinals: Record<string, string> };
@@ -11,6 +13,13 @@ function point(angle: number, radius: number) {
   return [round(200 + Math.sin(r) * radius), round(200 - Math.cos(r) * radius)];
 }
 
+/** Pie slice from the centre to the outer ring, covering the directions from `from` to `to`. */
+function sector(from: number, to: number) {
+  const [x1, y1] = point(from, 186);
+  const [x2, y2] = point(to, 186);
+  return `M200 200 L${x1} ${y1} A186 186 0 ${to - from > 180 ? 1 : 0} 1 ${x2} ${y2} Z`;
+}
+
 /** Longest ticks on the cardinals, medium every 30°, short every 10°. */
 function tickLength(angle: number) {
   if (angle % 90 === 0) return 18;
@@ -18,10 +27,21 @@ function tickLength(angle: number) {
   return 7;
 }
 
-/** Wind rose; the needle points to where the wind comes from. */
+/** Wind rose; the needle points to where the wind comes from, over the shaded sectors where the club flies. */
 export function WindDial({ degrees, speedLabel, label, cardinals }: Props) {
   return (
     <svg className="dial" viewBox="0 0 400 400" role="img" aria-label={label}>
+      <g fill="currentColor">
+        {ZONES.map(({ name, from, to }) => {
+          const [x, y] = point((from + to) / 2, 122);
+          return (
+            <g key={name}>
+              <path d={sector(from, to)} fillOpacity=".14" />
+              <text x={x} y={y + 5} textAnchor="middle" fontSize="13" fontWeight="700" fillOpacity=".7">{name}</text>
+            </g>
+          );
+        })}
+      </g>
       <circle cx="200" cy="200" r="186" fill="none" stroke="currentColor" strokeWidth="2" />
       <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" strokeOpacity=".25" />
       <g stroke="currentColor">

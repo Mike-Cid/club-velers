@@ -31,10 +31,16 @@ export function CurrentSiteHeader(props: Omit<Props, "pathname">) {
 
 export function SiteHeader({ lang, nav, siteName, pathname }: Props) {
   const [open, setOpen] = useState(false);
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const links = mainNav.map(({ path, key }) => {
     const href = `/${lang}${path}`;
-    return { href, label: nav[key], current: pathname === href || pathname.startsWith(`${href}/`) };
+    return { key, href, label: nav[key], current: isCurrent(href) };
   });
+  // On mobile the galleries get the header button, so the menu holds the rest plus the members' area.
+  const menuLinks = [
+    ...links.filter(({ key }) => key !== "galleries"),
+    { key: "members", href: `/${lang}/socis`, label: nav.members, current: isCurrent(`/${lang}/socis`) },
+  ];
 
   return (
     <>
@@ -54,6 +60,9 @@ export function SiteHeader({ lang, nav, siteName, pathname }: Props) {
         <Link className="btn solid members-btn" href={`/${lang}/socis`}>
           {nav.members}
         </Link>
+        <Link className="btn solid gallery-btn" href={`/${lang}/galeries`}>
+          {nav.galleries}
+        </Link>
         <button
           className="menu-toggle"
           aria-expanded={open}
@@ -68,7 +77,7 @@ export function SiteHeader({ lang, nav, siteName, pathname }: Props) {
       </header>
       <div id="mobile-nav" className="mobile-nav" data-open={open}>
         <ul>
-          {links.map((link) => (
+          {menuLinks.map((link) => (
             <li key={link.href}>
               <Link href={link.href} aria-current={link.current ? "page" : undefined} onClick={() => setOpen(false)}>
                 {link.label}
