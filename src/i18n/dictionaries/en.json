@@ -251,7 +251,6 @@
     "statusPending": "Pending",
     "statusApproved": "Published",
     "admin": "Administration",
-    "adminUsers": "Pending members",
     "adminMedia": "Pending photos and videos",
     "adminMessages": "Messages",
     "approve": "Approve",
@@ -286,7 +285,18 @@
     "adminYoutube": "Pending YouTube videos",
     "uploadButtonOne": "Upload 1 file",
     "doneOne": "Done. 1 file uploaded, pending review.",
-    "doneAdminOne": "Done. 1 file uploaded and published."
+    "doneAdminOne": "Done. 1 file uploaded and published.",
+    "users": "Users",
+    "newOne": "1 new",
+    "newMany": "{n} new",
+    "status": "Status",
+    "joined": "Joined",
+    "rolePending": "New · pending",
+    "roleMember": "Member",
+    "roleAdmin": "Admin",
+    "you": "(you)",
+    "confirmDeleteUser": "Sure? Delete",
+    "usersNote": "New sign-ups come first: approve them so they can upload photos. Deleting a user keeps what they uploaded."
   },
   "footer": {
     "founded": "Founded in Barcelona in 1985.",

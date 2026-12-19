@@ -7,9 +7,9 @@ import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { requireRole } from "@/lib/auth";
 import { getDb } from "@/lib/db";
-import { contactMessage, event, media, user, youtubeVideo } from "@/db/schema";
+import { contactMessage, event, media, youtubeVideo } from "@/db/schema";
 import { mediaUrl, youtubeThumb } from "@/lib/media";
-import { approveMedia, approveUser, approveYoutube, makeAdmin, markRead, rejectUser } from "./actions";
+import { approveMedia, approveYoutube, markRead } from "./actions";
 import { deleteMedia, deleteYoutube } from "../actions";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/socis/admin">): Promise<Metadata> {
@@ -21,8 +21,7 @@ async function Admin({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   if (!(await requireRole("admin"))) redirect(`/${lang}/socis`);
   const t = dict.members;
   const db = await getDb();
-  const [users, pendingMedia, pendingClips, messages] = await Promise.all([
-    db.select().from(user).where(eq(user.role, "pending")).orderBy(desc(user.createdAt)),
+  const [pendingMedia, pendingClips, messages] = await Promise.all([
     db.select({ id: media.id, lqip: media.lqip, kind: media.kind, originalExt: media.originalExt, uploaderName: media.uploaderName, title: event.title, year: event.year })
       .from(media).innerJoin(event, eq(media.eventId, event.id)).where(eq(media.status, "pending")).orderBy(desc(media.createdAt)).limit(200),
     db.select({ id: youtubeVideo.id, videoId: youtubeVideo.videoId, uploaderName: youtubeVideo.uploaderName, title: event.title, year: event.year })
@@ -33,24 +32,6 @@ async function Admin({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
   return (
     <>
-      <section aria-labelledby="users" className="year-block">
-        <h2 id="users">{t.adminUsers}</h2>
-        {users.length === 0 ? <p>{t.nothingPending}</p> : (
-          <ul className="admin-list">
-            {users.map((u) => (
-              <li key={u.id}>
-                <span><b>{u.name}</b> · {u.email} · {date.format(u.createdAt)}</span>
-                <form style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <button className="btn solid" formAction={approveUser.bind(null, u.id)}>{t.approve}</button>
-                  <button className="btn" formAction={makeAdmin.bind(null, u.id)}>{t.makeAdmin}</button>
-                  <button className="btn" formAction={rejectUser.bind(null, u.id)}>{t.reject}</button>
-                </form>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
       <section aria-labelledby="pending-media" className="year-block">
         <h2 id="pending-media">{t.adminMedia}</h2>
         {pendingMedia.length === 0 ? <p>{t.nothingPending}</p> : (

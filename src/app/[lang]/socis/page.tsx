@@ -7,7 +7,7 @@ import { format, getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getCurrentUser } from "@/lib/auth";
 import { getDb } from "@/lib/db";
-import { event, media, youtubeVideo } from "@/db/schema";
+import { event, media, user as userTable, youtubeVideo } from "@/db/schema";
 import { sectionOf, toGalleryItem } from "@/lib/galleries";
 import { galleryLabel } from "@/lib/gallery-option";
 import { AuthForms, LogoutButton } from "@/components/members/auth-forms";
@@ -15,6 +15,7 @@ import { UploadForm } from "@/components/members/upload-form";
 import { UploadsGrid } from "@/components/members/uploads-grid";
 import { ConfirmButton } from "@/components/members/confirm-button";
 import { deleteGallery } from "./actions";
+import { approveUser, deleteUser, makeAdmin } from "./admin/actions";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/socis">): Promise<Metadata> {
   const { lang } = await params;
@@ -107,16 +108,65 @@ function GalleryList({ lang, dict, user, galleries }: { lang: Locale; dict: Dict
   );
 }
 
+/** Admins only: every account, new sign-ups (pending) first, then the most recent. */
+async function UserTable({ lang, dict, me }: { lang: Locale; dict: Dictionary; me: Member }) {
+  const t = dict.members;
+  const users = await (await getDb())
+    .select({ id: userTable.id, name: userTable.name, email: userTable.email, role: userTable.role, createdAt: userTable.createdAt })
+    .from(userTable)
+    .orderBy(sql`${userTable.role} = 'pending' DESC`, desc(userTable.createdAt));
+  const date = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "Europe/Madrid" });
+  const roleLabel = { pending: t.rolePending, member: t.roleMember, admin: t.roleAdmin };
+
+  return (
+    <>
+      <p style={{ marginBottom: 20, maxWidth: "62ch" }}>{t.usersNote}</p>
+      <table className="users-table">
+        <thead>
+          <tr><th scope="col">{t.name}</th><th scope="col">{t.email}</th><th scope="col">{t.status}</th><th scope="col">{t.joined}</th><th scope="col" /></tr>
+        </thead>
+        <tbody>
+          {users.map((u) => (
+            <tr key={u.id}>
+              <td data-label={t.name}><span><b>{u.name}</b>{u.id === me.id && ` ${t.you}`}</span></td>
+              <td data-label={t.email}><a href={`mailto:${u.email}`}>{u.email}</a></td>
+              <td data-label={t.status}><span className="role-badge" data-role={u.role}>{roleLabel[u.role]}</span></td>
+              <td data-label={t.joined}>{date.format(u.createdAt)}</td>
+              <td>
+                {u.id !== me.id && (
+                  <form className="row-actions">
+                    {u.role === "pending" && <button className="btn solid" formAction={approveUser.bind(null, u.id)}>{t.approve}</button>}
+                    {u.role === "member" && <button className="btn" formAction={makeAdmin.bind(null, u.id)}>{t.makeAdmin}</button>}
+                    <ConfirmButton label={t.delete} confirmLabel={t.confirmDeleteUser} onConfirm={deleteUser.bind(null, u.id)} />
+                  </form>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+// A Map, not an object literal: "?vista=constructor" must not find anything.
+const VIEWS = new Map<string, "galleries" | "users">([["galeries", "galleries"], ["usuaris", "users"]]);
+
 async function Members({ lang, dict, searchParams }: { lang: Locale; dict: Dictionary; searchParams: PageProps<"/[lang]/socis">["searchParams"] }) {
   const t = dict.members;
   const user = await getCurrentUser();
   if (!user) return <AuthForms t={t} />;
   const isAdmin = user.role === "admin";
-  const view = (await searchParams).vista === "galeries" ? "galleries" : "upload";
+  const requested = VIEWS.get(String((await searchParams).vista)) ?? "upload";
+  const view = requested === "users" && !isAdmin ? "upload" : requested;
+  const newUsers = isAdmin ? await (await getDb()).$count(userTable, eq(userTable.role, "pending")) : 0;
+  const newUsersLabel = newUsers === 1 ? t.newOne : format(t.newMany, { n: newUsers });
+  const usersLabel = newUsers === 0 ? t.users : `${t.users} · ${newUsersLabel}`;
   const tabs = [
     { key: "upload", href: `/${lang}/socis`, label: t.uploadTitle },
     { key: "galleries", href: `/${lang}/socis?vista=galeries`, label: dict.galleries.title },
-  ] as const;
+    ...(isAdmin ? [{ key: "users", href: `/${lang}/socis?vista=usuaris`, label: usersLabel }] : []),
+  ];
   const galleries = user.role === "pending" ? [] : await galleriesWithCounts();
   const latest = galleries.reduce<(typeof galleries)[number] | undefined>(
     (newest, g) => (!newest || g.createdAt > newest.createdAt ? g : newest),
@@ -141,7 +191,9 @@ async function Members({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
               <Link key={tab.key} className="chip" href={tab.href} aria-current={tab.key === view ? "page" : undefined}>{tab.label}</Link>
             ))}
           </nav>
-          {view === "galleries" ? (
+          {view === "users" ? (
+            <UserTable lang={lang} dict={dict} me={user} />
+          ) : view === "galleries" ? (
             <GalleryList lang={lang} dict={dict} user={user} galleries={galleries} />
           ) : (
             <>

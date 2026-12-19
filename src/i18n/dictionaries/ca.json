@@ -251,7 +251,6 @@
     "statusPending": "Pendent",
     "statusApproved": "Publicada",
     "admin": "Administració",
-    "adminUsers": "Socis pendents",
     "adminMedia": "Fotos i vídeos pendents",
     "adminMessages": "Missatges",
     "approve": "Aprova",
@@ -286,7 +285,18 @@
     "adminYoutube": "Vídeos de YouTube pendents",
     "uploadButtonOne": "Puja 1 arxiu",
     "doneOne": "Fet. 1 arxiu pujat, pendent de revisió.",
-    "doneAdminOne": "Fet. 1 arxiu pujat i publicat."
+    "doneAdminOne": "Fet. 1 arxiu pujat i publicat.",
+    "users": "Usuaris",
+    "newOne": "1 nou",
+    "newMany": "{n} nous",
+    "status": "Estat",
+    "joined": "Alta",
+    "rolePending": "Nou · pendent",
+    "roleMember": "Soci",
+    "roleAdmin": "Administrador",
+    "you": "(tu)",
+    "confirmDeleteUser": "Segur? Esborra'l",
+    "usersNote": "Els nous surten primer: aprova'ls perquè puguin pujar fotos. Esborrar un usuari no esborra el que ha pujat."
   },
   "footer": {
     "founded": "Fundat a Barcelona l’any 1985.",

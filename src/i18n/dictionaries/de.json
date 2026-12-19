@@ -251,7 +251,6 @@
     "statusPending": "Ausstehend",
     "statusApproved": "Veröffentlicht",
     "admin": "Verwaltung",
-    "adminUsers": "Ausstehende Mitglieder",
     "adminMedia": "Ausstehende Fotos und Videos",
     "adminMessages": "Nachrichten",
     "approve": "Freigeben",
@@ -286,7 +285,18 @@
     "adminYoutube": "Ausstehende YouTube-Videos",
     "uploadButtonOne": "1 Datei hochladen",
     "doneOne": "Fertig. 1 Datei hochgeladen, wartet auf Prüfung.",
-    "doneAdminOne": "Fertig. 1 Datei hochgeladen und veröffentlicht."
+    "doneAdminOne": "Fertig. 1 Datei hochgeladen und veröffentlicht.",
+    "users": "Benutzer",
+    "newOne": "1 neu",
+    "newMany": "{n} neu",
+    "status": "Status",
+    "joined": "Seit",
+    "rolePending": "Neu · ausstehend",
+    "roleMember": "Mitglied",
+    "roleAdmin": "Admin",
+    "you": "(du)",
+    "confirmDeleteUser": "Sicher? Löschen",
+    "usersNote": "Neue Anmeldungen stehen oben: Gib sie frei, damit sie Fotos hochladen können. Beim Löschen bleiben die Uploads erhalten."
   },
   "footer": {
     "founded": "Gegründet 1985 in Barcelona.",

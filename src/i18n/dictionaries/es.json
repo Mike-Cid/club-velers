@@ -251,7 +251,6 @@
     "statusPending": "Pendiente",
     "statusApproved": "Publicada",
     "admin": "Administración",
-    "adminUsers": "Socios pendientes",
     "adminMedia": "Fotos y vídeos pendientes",
     "adminMessages": "Mensajes",
     "approve": "Aprobar",
@@ -286,7 +285,18 @@
     "adminYoutube": "Vídeos de YouTube pendientes",
     "uploadButtonOne": "Subir 1 archivo",
     "doneOne": "Hecho. 1 archivo subido, pendiente de revisión.",
-    "doneAdminOne": "Hecho. 1 archivo subido y publicado."
+    "doneAdminOne": "Hecho. 1 archivo subido y publicado.",
+    "users": "Usuarios",
+    "newOne": "1 nuevo",
+    "newMany": "{n} nuevos",
+    "status": "Estado",
+    "joined": "Alta",
+    "rolePending": "Nuevo · pendiente",
+    "roleMember": "Socio",
+    "roleAdmin": "Administrador",
+    "you": "(tú)",
+    "confirmDeleteUser": "¿Seguro? Bórralo",
+    "usersNote": "Los nuevos salen primero: apruébalos para que puedan subir fotos. Borrar un usuario no borra lo que ha subido."
   },
   "footer": {
     "founded": "Fundado en Barcelona en 1985.",
