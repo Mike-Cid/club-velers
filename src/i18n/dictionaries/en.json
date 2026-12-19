@@ -25,7 +25,7 @@
     "updatedNow": "updated just now",
     "updatedAgo": "updated {n} min ago",
     "verdictFly": "We fly at {zone} today.",
-    "verdictNoFly": "No flying today.",
+    "verdictNoFly": "No flying right now.",
     "verdictUnknown": "No wind data.",
     "unknownHelp": "We could not read the weather station. Please try again in a while.",
     "force": "Force {n} · {name}",

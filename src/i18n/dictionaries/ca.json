@@ -25,7 +25,7 @@
     "updatedNow": "actualitzat ara mateix",
     "updatedAgo": "actualitzat fa {n} min",
     "verdictFly": "Avui es vola a {zone}.",
-    "verdictNoFly": "Avui no es vola.",
+    "verdictNoFly": "Ara no es vola.",
     "verdictUnknown": "Sense dades del vent.",
     "unknownHelp": "No hem pogut llegir l’estació. Torna-ho a provar d’aquí a una estona.",
     "force": "Força {n} · {name}",

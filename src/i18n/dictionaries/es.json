@@ -25,7 +25,7 @@
     "updatedNow": "actualizado ahora mismo",
     "updatedAgo": "actualizado hace {n} min",
     "verdictFly": "Hoy se vuela en {zone}.",
-    "verdictNoFly": "Hoy no se vuela.",
+    "verdictNoFly": "Ahora no se vuela.",
     "verdictUnknown": "Sin datos de viento.",
     "unknownHelp": "No hemos podido leer la estación. Vuelve a intentarlo dentro de un rato.",
     "force": "Fuerza {n} · {name}",
