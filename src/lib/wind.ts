@@ -19,7 +19,7 @@ export type WindReading = {
 
 export async function fetchWind(): Promise<WindReading | null> {
   try {
-    const [stats, averages] = await Promise.all([fetchStationStats(), loadAverages()]);
+    const stats = await fetchStationStats();
     if (!stats) return null;
     const degrees = stats.wdir_current?.[1];
     const speed = stats.wspd_current?.[1];
@@ -34,7 +34,7 @@ export async function fetchWind(): Promise<WindReading | null> {
       zone: zoneForDirection(degrees),
       force,
       band: bandForForce(force),
-      averages,
+      averages: await loadAverages(stats),
     };
   } catch {
     return null;
