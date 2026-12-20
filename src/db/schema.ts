@@ -129,6 +129,8 @@ export const contactMessage = sqliteTable("contact_message", {
 /** Calendar events, edited by admins in the members area. Titles and details hold one text per locale. */
 export const calendarEvent = sqliteTable("calendar_event", {
   id: text("id").primaryKey(),
+  /** Year of the calendar the event belongs to (also for events with only a month, or none yet). */
+  season: integer("season").notNull(),
   start: text("start"),
   end: text("end"),
   /** 1–12, only when the month is known but not the day. */

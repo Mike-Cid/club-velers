@@ -1,95 +1,96 @@
 {
-  "season": 2026,
-  "recurring": [
-    {
-      "id": "racbsa-montcada",
-      "title": {
-        "ca": "Remolc i velers elèctrics a RACBSA Montcada",
-        "es": "Remolque y veleros eléctricos en RACBSA Montcada",
-        "en": "Aerotow and electric gliders at RACBSA Montcada",
-        "de": "Flugzeugschlepp und Elektrosegler bei RACBSA Montcada"
+  "recurring": {
+    "2026": [
+      {
+        "id": "racbsa-montcada",
+        "title": {
+          "ca": "Remolc i velers elèctrics a RACBSA Montcada",
+          "es": "Remolque y veleros eléctricos en RACBSA Montcada",
+          "en": "Aerotow and electric gliders at RACBSA Montcada",
+          "de": "Flugzeugschlepp und Elektrosegler bei RACBSA Montcada"
+        },
+        "detail": {
+          "ca": "De 13 h fins a la posta de sol. S'apliquen les normes del club. Els no socis de RACBSA han d'avisar prèviament.",
+          "es": "De 13 h hasta la puesta de sol. Se aplican las normas del club. Los no socios de RACBSA deben avisar previamente.",
+          "en": "From 13:00 until sunset. Club rules apply. Non-RACBSA members must give prior notice.",
+          "de": "Von 13 Uhr bis Sonnenuntergang. Es gelten die Vereinsregeln. Nichtmitglieder von RACBSA müssen sich vorher anmelden."
+        }
       },
-      "detail": {
-        "ca": "De 13 h fins a la posta de sol. S'apliquen les normes del club. Els no socis de RACBSA han d'avisar prèviament.",
-        "es": "De 13 h hasta la puesta de sol. Se aplican las normas del club. Los no socios de RACBSA deben avisar previamente.",
-        "en": "From 13:00 until sunset. Club rules apply. Non-RACBSA members must give prior notice.",
-        "de": "Von 13 Uhr bis Sonnenuntergang. Es gelten die Vereinsregeln. Nichtmitglieder von RACBSA müssen sich vorher anmelden."
-      }
-    },
-    {
-      "id": "remolc-social-reus",
-      "title": {
-        "ca": "Remolc social a Reus",
-        "es": "Remolque social en Reus",
-        "en": "Club aerotow day in Reus",
-        "de": "Vereins-Schlepptag in Reus"
+      {
+        "id": "remolc-social-reus",
+        "title": {
+          "ca": "Remolc social a Reus",
+          "es": "Remolque social en Reus",
+          "en": "Club aerotow day in Reus",
+          "de": "Vereins-Schlepptag in Reus"
+        },
+        "detail": {
+          "ca": "Camp d'Alcover, dates per definir. Dinar al camp / barbacoa.",
+          "es": "Camp d'Alcover, fechas por definir. Comida en el campo / barbacoa.",
+          "en": "Camp d'Alcover, dates to be defined. Lunch at the field / BBQ.",
+          "de": "Camp d'Alcover, Termine noch offen. Mittagessen am Platz / Grillen."
+        }
       },
-      "detail": {
-        "ca": "Camp d'Alcover, dates per definir. Dinar al camp / barbacoa.",
-        "es": "Camp d'Alcover, fechas por definir. Comida en el campo / barbacoa.",
-        "en": "Camp d'Alcover, dates to be defined. Lunch at the field / BBQ.",
-        "de": "Camp d'Alcover, Termine noch offen. Mittagessen am Platz / Grillen."
-      }
-    },
-    {
-      "id": "remolc-saragossa",
-      "title": {
-        "ca": "Remolc a Saragossa",
-        "es": "Remolque en Zaragoza",
-        "en": "Aerotow in Zaragoza",
-        "de": "Flugzeugschlepp in Saragossa"
+      {
+        "id": "remolc-saragossa",
+        "title": {
+          "ca": "Remolc a Saragossa",
+          "es": "Remolque en Zaragoza",
+          "en": "Aerotow in Zaragoza",
+          "de": "Flugzeugschlepp in Saragossa"
+        },
+        "detail": {
+          "ca": "Octubre, per definir. Camp de Peñaflor, cap de setmana.",
+          "es": "Octubre, por definir. Campo de Peñaflor, fin de semana.",
+          "en": "October, to be defined. Peñaflor field, weekend.",
+          "de": "Oktober, noch offen. Flugplatz Peñaflor, Wochenende."
+        }
       },
-      "detail": {
-        "ca": "Octubre, per definir. Camp de Peñaflor, cap de setmana.",
-        "es": "Octubre, por definir. Campo de Peñaflor, fin de semana.",
-        "en": "October, to be defined. Peñaflor field, weekend.",
-        "de": "Oktober, noch offen. Flugplatz Peñaflor, Wochenende."
-      }
-    },
-    {
-      "id": "conferencies",
-      "title": {
-        "ca": "Conferències",
-        "es": "Conferencias",
-        "en": "Talks",
-        "de": "Vorträge"
+      {
+        "id": "conferencies",
+        "title": {
+          "ca": "Conferències",
+          "es": "Conferencias",
+          "en": "Talks",
+          "de": "Vorträge"
+        },
+        "detail": {
+          "ca": "Informació per correu electrònic uns dies abans. Local social / Josep Buxeres.",
+          "es": "Información por correo electrónico unos días antes. Local social / Josep Buxeres.",
+          "en": "Information by email a few days before. Club premises / Josep Buxeres.",
+          "de": "Informationen per E-Mail einige Tage vorher. Vereinslokal / Josep Buxeres."
+        }
       },
-      "detail": {
-        "ca": "Informació per correu electrònic uns dies abans. Local social / Josep Buxeres.",
-        "es": "Información por correo electrónico unos días antes. Local social / Josep Buxeres.",
-        "en": "Information by email a few days before. Club premises / Josep Buxeres.",
-        "de": "Informationen per E-Mail einige Tage vorher. Vereinslokal / Josep Buxeres."
-      }
-    },
-    {
-      "id": "tallers-construccio",
-      "title": {
-        "ca": "Tallers de construcció",
-        "es": "Talleres de construcción",
-        "en": "Building workshops",
-        "de": "Bauworkshops"
+      {
+        "id": "tallers-construccio",
+        "title": {
+          "ca": "Tallers de construcció",
+          "es": "Talleres de construcción",
+          "en": "Building workshops",
+          "de": "Bauworkshops"
+        },
+        "detail": {
+          "ca": "Informació per correu electrònic. Local social / Josep García.",
+          "es": "Información por correo electrónico. Local social / Josep García.",
+          "en": "Information by email. Club premises / Josep García.",
+          "de": "Informationen per E-Mail. Vereinslokal / Josep García."
+        }
       },
-      "detail": {
-        "ca": "Informació per correu electrònic. Local social / Josep García.",
-        "es": "Información por correo electrónico. Local social / Josep García.",
-        "en": "Information by email. Club premises / Josep García.",
-        "de": "Informationen per E-Mail. Vereinslokal / Josep García."
+      {
+        "id": "reunio-seu-social",
+        "title": {
+          "ca": "Reunió a la seu social",
+          "es": "Reunión en la sede social",
+          "en": "Meeting at the club seat",
+          "de": "Treffen im Vereinslokal"
+        },
+        "detail": {
+          "ca": "Cada dijous.",
+          "es": "Cada jueves.",
+          "en": "Every Thursday.",
+          "de": "Jeden Donnerstag."
+        }
       }
-    },
-    {
-      "id": "reunio-seu-social",
-      "title": {
-        "ca": "Reunió a la seu social",
-        "es": "Reunión en la sede social",
-        "en": "Meeting at the club seat",
-        "de": "Treffen im Vereinslokal"
-      },
-      "detail": {
-        "ca": "Cada dijous.",
-        "es": "Cada jueves.",
-        "en": "Every Thursday.",
-        "de": "Jeden Donnerstag."
-      }
-    }
-  ]
+    ]
+  }
 }

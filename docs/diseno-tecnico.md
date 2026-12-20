@@ -76,9 +76,16 @@ El color de la web sigue la escala de Beaufort del viento en ese momento:
 | `/socis` | Login y registro. Con sesión: subir fotos y vídeos y crear galerías (los socios solo con título y año); pestaña Galeries (`?vista=galeries`). Permisos: un socio despublica sus fotos y borra solo galerías suyas vacías; un administrador borra cualquier foto o galería y ve las últimas subidas de todos |
 | `/socis/admin` | Pendientes: aprobar socios y fotos, leer mensajes |
 
+## Calendario por años
+
+Cada evento de `calendar_event` lleva su año (`season`): el de su fecha de inicio o, si solo tiene mes o está por definir, el que se indique en el formulario. Las actividades habituales de cada año están en `content/calendar.json`, agrupadas por año (`recurring["2027"]`).
+
+- **Público** (`/calendari` y la temporada de la portada): solo se ve el calendario del año en curso; hasta que se sube el de ese año, se sigue viendo el último anterior.
+- **Panel de administración** (`/socis?vista=calendari`): un bloque por año, el más reciente primero y abierto, los anteriores plegados.
+- **Subir el calendario de un año nuevo:** a partir de la foto del cartel, se insertan sus eventos en `calendar_event` con ese `season` (títulos en los 4 idiomas, el catalán obligatorio) y se añaden sus actividades habituales en `content/calendar.json` bajo ese año.
+
 ## Fuera del alcance de esta primera versión (pendiente de decidir)
 
-- Editar el calendario desde el panel de administración. Por ahora es un JSON en el repositorio.
 - Recibir por email los mensajes del formulario de contacto.
 - Dominio: apuntar `clubvelerscollserola.org` a Render y, para las fotos, conectar un subdominio al bucket R2 (requiere que el dominio esté en Cloudflare).
 

@@ -37,12 +37,15 @@ function parseEvent(form: FormData) {
   const field = (name: string) => String(form.get(name) ?? "").trim();
   const texts = (prefix: string) => Object.fromEntries(locales.map((l) => [l, field(`${prefix}-${l}`)])) as Record<Locale, string>;
   const [start, end, time, month] = [field("start"), field("end"), field("time"), Number(field("month"))];
+  // A dated event belongs to its start's year; the year field is for events with only a month, or none yet.
+  const season = start ? Number(start.slice(0, 4)) : Number(field("season"));
   const kind = KINDS.find((k) => k === field("kind"));
   const title = texts("title");
   const detail = texts("detail");
-  const valid = kind && title.ca && (!start || DATE.test(start)) && (!end || (start && DATE.test(end) && end >= start)) && (!time || TIME.test(time));
+  const valid = kind && title.ca && Number.isInteger(season) && season >= 2000 && season <= 2100 && (!start || DATE.test(start)) && (!end || (start && DATE.test(end) && end >= start)) && (!time || TIME.test(time));
   if (!valid) return null;
   return {
+    season,
     kind,
     start: start || null,
     end: end && end !== start ? end : null,

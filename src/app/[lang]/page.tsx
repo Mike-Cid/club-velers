@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Locale } from "@/i18n/config";
-import { format, type Dictionary } from "@/i18n/dictionaries";
+import type { Dictionary } from "@/i18n/dictionaries";
 import { loadPage } from "@/lib/page";
-import { calendar } from "@/generated/content";
 import { WindSection } from "@/components/wind-section";
 import { WindBulletinSkeleton } from "@/components/wind-bulletin";
-import { Season } from "@/components/season";
+import { Season, SeasonHead } from "@/components/season";
 import { GalleryTile } from "@/components/gallery-tile";
 import { listGalleries } from "@/lib/galleries";
 import { social } from "@/lib/nav";
+import { todayInBarcelona } from "@/lib/calendar";
 
 async function LatestGalleries({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const galleries = await listGalleries({ category: "year", limit: 5 });
@@ -47,11 +47,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <section className="section" aria-labelledby="season">
         <div className="wrap">
-          <div className="section-head">
-            <h2 id="season" className="section-title">{format(home.seasonTitle, { year: calendar.season })}</h2>
-            <Link className="btn" href={`/${lang}/calendari`}>{home.fullCalendar}</Link>
-          </div>
-          <Suspense fallback={<div className="ruler" aria-busy="true" style={{ height: 90 }} />}>
+          <Suspense
+            fallback={
+              <>
+                <SeasonHead lang={lang} dict={dict} year={Number(todayInBarcelona().slice(0, 4))} />
+                <div className="ruler" aria-busy="true" style={{ height: 90 }} />
+              </>
+            }
+          >
             <Season lang={lang} dict={dict} />
           </Suspense>
         </div>
@@ -107,6 +110,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div>
               <h2 id="contact" className="section-title">{home.contactTitle}</h2>
               <p>{dict.contact.intro}</p>
+              <p className="gliders-only">{dict.contact.glidersOnly}</p>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <Link className="btn solid" href={`/${lang}/contacte`}>{home.contactCta}</Link>

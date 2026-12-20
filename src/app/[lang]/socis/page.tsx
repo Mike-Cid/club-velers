@@ -15,7 +15,7 @@ import { UploadForm } from "@/components/members/upload-form";
 import { UploadsGrid } from "@/components/members/uploads-grid";
 import { ConfirmButton } from "@/components/members/confirm-button";
 import { CalendarEventForm } from "@/components/members/calendar-event-form";
-import { formatEventDate, loadEvents, localized } from "@/lib/calendar";
+import { formatEventDate, loadEvents, localized, todayInBarcelona } from "@/lib/calendar";
 import { deleteGallery } from "./actions";
 import { approveUser, deleteCalendarEvent, deleteUser, makeAdmin, saveCalendarEvent } from "./admin/actions";
 
@@ -88,7 +88,8 @@ async function galleriesWithCounts() {
       items: sql<number>`(select count(*) from ${media} where ${eq(media.eventId, event.id)}) + (select count(*) from ${youtubeVideo} where ${eq(youtubeVideo.eventId, event.id)})`,
     })
     .from(event)
-    .orderBy(desc(event.year), asc(event.title));
+    // The latest created first (also in the upload picker); migrated galleries share one date, so then by year and title.
+    .orderBy(desc(event.createdAt), desc(event.year), asc(event.title));
 }
 
 function GalleryList({ lang, dict, user, galleries }: { lang: Locale; dict: Dictionary; user: Member; galleries: Awaited<ReturnType<typeof galleriesWithCounts>> }) {
@@ -151,29 +152,35 @@ async function UserTable({ lang, dict, me }: { lang: Locale; dict: Dictionary; m
   );
 }
 
-/** Admins only: add an event, or open any of them to edit it. */
+/** Admins only: add an event, or open any of them to edit it. One block per year, the newest open and first. */
 async function CalendarAdmin({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.members;
   const events = await loadEvents();
+  const seasons = [...new Set(events.map((e) => e.season))].sort((a, b) => b - a);
   return (
     <>
       <details className="event-new">
         <summary className="btn">+ {t.calNew}</summary>
-        <CalendarEventForm action={saveCalendarEvent.bind(null, null)} dict={dict} />
+        <CalendarEventForm action={saveCalendarEvent.bind(null, null)} season={Number(todayInBarcelona().slice(0, 4))} dict={dict} />
       </details>
-      <ul className="admin-list">
-        {events.map((e) => (
-          <li key={e.id}>
-            <details className="event-edit">
-              <summary>
-                <b>{formatEventDate(e, dict.calendar.months, dict.calendar.monthsLong) || dict.calendar.toBeDefined}</b> · {localized(e.title, lang)}
-              </summary>
-              <CalendarEventForm action={saveCalendarEvent.bind(null, e.id)} event={e} dict={dict} />
-            </details>
-            <ConfirmButton label={t.delete} confirmLabel={t.confirmDelete} onConfirm={deleteCalendarEvent.bind(null, e.id)} />
-          </li>
-        ))}
-      </ul>
+      {seasons.map((season, i) => (
+        <details key={season} className="year-block season-block" open={i === 0}>
+          <summary><h2>{season}</h2></summary>
+          <ul className="admin-list">
+            {events.filter((e) => e.season === season).map((e) => (
+              <li key={e.id}>
+                <details className="event-edit">
+                  <summary>
+                    <b>{formatEventDate(e, dict.calendar.months, dict.calendar.monthsLong) || dict.calendar.toBeDefined}</b> · {localized(e.title, lang)}
+                  </summary>
+                  <CalendarEventForm action={saveCalendarEvent.bind(null, e.id)} event={e} dict={dict} />
+                </details>
+                <ConfirmButton label={t.delete} confirmLabel={t.confirmDelete} onConfirm={deleteCalendarEvent.bind(null, e.id)} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
     </>
   );
 }

@@ -217,6 +217,7 @@ a.chip:hover, a.chip[aria-current="page"] { background: var(--ink); color: var(-
 .contact-panel { background: var(--ink); color: var(--pale); border-radius: 18px; padding: clamp(28px, 4vw, 56px); display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
 .contact-panel h2 { color: var(--bft); margin-bottom: 10px; }
 .contact-panel p { max-width: 52ch; }
+.gliders-only { margin-top: 10px; font-weight: 700; }
 .contact-panel .btn { border-color: var(--bft); color: var(--bft); }
 .contact-panel .btn.solid { background: var(--bft); color: var(--ink); }
 .contact-panel :focus-visible { outline-color: var(--bft); }
@@ -397,6 +398,12 @@ ul.admin-media { list-style: none; padding: 0; }
 .event-new { margin-bottom: 24px; }
 .event-new > summary, .event-edit > summary { cursor: pointer; list-style: none; }
 .event-new > summary::-webkit-details-marker, .event-edit > summary::-webkit-details-marker { display: none; }
+.season-block > summary { display: flex; justify-content: space-between; align-items: baseline; cursor: pointer; list-style: none; }
+.season-block > summary::-webkit-details-marker { display: none; }
+.season-block > summary h2 { margin-bottom: 0; }
+.season-block > summary::after { content: "+"; font-size: 32px; font-weight: 700; }
+.season-block[open] > summary::after { content: "−"; }
+.season-block[open] > summary { margin-bottom: 18px; }
 .event-edit { flex: 1; min-width: 0; }
 .event-form { display: grid; gap: 4px 16px; margin-top: 16px; }
 .event-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 16px; align-items: end; }

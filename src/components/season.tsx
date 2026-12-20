@@ -1,9 +1,9 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import type { Locale } from "@/i18n/config";
 import { format, type Dictionary } from "@/i18n/dictionaries";
-import { calendar } from "@/generated/content";
 import type { CalendarEvent } from "@/lib/calendar-types";
-import { isPast, loadEvents, localized, todayInBarcelona } from "@/lib/calendar";
+import { isPast, loadEvents, localized, publicSeason, todayInBarcelona } from "@/lib/calendar";
 
 const SHOWN = 3;
 const DAY = 86_400_000;
@@ -26,14 +26,24 @@ function dateParts(e: CalendarEvent, t: Dictionary["calendar"]) {
   };
 }
 
-/** The season as a ruler (one mark per event, "now" needle) plus the next three events. */
+/** Section heading with the season's year; also the loading placeholder's, with this year. */
+export function SeasonHead({ lang, dict, year }: { lang: Locale; dict: Dictionary; year: number }) {
+  return (
+    <div className="section-head">
+      <h2 id="season" className="section-title">{format(dict.home.seasonTitle, { year })}</h2>
+      <Link className="btn" href={`/${lang}/calendari`}>{dict.home.fullCalendar}</Link>
+    </div>
+  );
+}
+
+/** The public season (see publicSeason) as a ruler (one mark per event, "now" needle) plus the next three events. */
 export async function Season({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   await connection();
   const today = todayInBarcelona();
   const t = dict.calendar;
-  const { season } = calendar;
-  const events = await loadEvents();
-  const dated = events.filter((e) => e.start);
+  const all = await loadEvents();
+  const season = publicSeason(all, today);
+  const dated = all.filter((e) => e.season === season && e.start);
   const upcoming = dated.filter((e) => !isPast(e, today));
   const shown = upcoming.length ? upcoming.slice(0, SHOWN) : dated.slice(-SHOWN);
   const now = today.startsWith(String(season)) ? yearShare(today, season) : null;
@@ -41,6 +51,7 @@ export async function Season({ lang, dict }: { lang: Locale; dict: Dictionary })
 
   return (
     <>
+      <SeasonHead lang={lang} dict={dict} year={season} />
       {/* A visual summary; the same events are listed in text below and on the calendar page. */}
       <div className="ruler" aria-hidden="true">
         <div className="ruler-track">

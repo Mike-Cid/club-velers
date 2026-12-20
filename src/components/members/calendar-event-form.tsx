@@ -7,8 +7,8 @@ import type { CalendarEvent } from "@/lib/calendar-types";
 
 type Save = (state: { error: boolean } | null, form: FormData) => Promise<{ error: boolean }>;
 
-/** Admins' form to create a calendar event (no `event`) or edit one. Catalan is the only required title. */
-export function CalendarEventForm({ action, event, dict }: { action: Save; event?: CalendarEvent; dict: Dictionary }) {
+/** Admins' form to create a calendar event (no `event`, in `season` by default) or edit one. Catalan is the only required title. */
+export function CalendarEventForm({ action, event, season, dict }: { action: Save; event?: CalendarEvent; season?: number; dict: Dictionary }) {
   const t = dict.members;
   const c = dict.calendar;
   const [state, formAction, busy] = useActionState(action, null);
@@ -22,6 +22,10 @@ export function CalendarEventForm({ action, event, dict }: { action: Save; event
           <select id={id("kind")} name="kind" defaultValue={event?.kind ?? "meeting"}>
             {Object.entries(c.kinds).map(([kind, label]) => <option key={kind} value={kind}>{label}</option>)}
           </select>
+        </div>
+        <div className="field">
+          <label htmlFor={id("season")}>{t.calSeason}</label>
+          <input id={id("season")} name="season" type="number" min={2000} max={2100} required defaultValue={event?.season ?? season} />
         </div>
         <div className="field">
           <label htmlFor={id("start")}>{t.calStart}</label>

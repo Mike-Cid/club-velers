@@ -4,6 +4,7 @@ type Localized = Record<Locale, string>;
 
 export type CalendarEvent = {
   id: string;
+  season: number;
   start: string | null;
   end: string | null;
   month?: number | null;
@@ -14,8 +15,7 @@ export type CalendarEvent = {
   detail: Localized | null;
 };
 
-/** Season and regular activities; the dated events live in the database (calendar_event). */
+/** Regular activities of each year's calendar, keyed by year; the dated events live in the database (calendar_event). */
 export type Calendar = {
-  season: number;
-  recurring: { id: string; title: Localized; detail: Localized }[];
+  recurring: Record<string, { id: string; title: Localized; detail: Localized }[]>;
 };

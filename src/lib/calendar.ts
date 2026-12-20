@@ -1,5 +1,5 @@
+import { cache } from "react";
 import type { Locale } from "@/i18n/config";
-import { calendar } from "@/generated/content";
 import { calendarEvent } from "@/db/schema";
 import { getDb } from "./db";
 import type { CalendarEvent } from "./calendar-types";
@@ -27,9 +27,9 @@ export function formatEventDate(e: CalendarEvent, months: string[], monthsLong: 
     : `${startDay} ${months[startMonth - 1]} – ${endDay} ${months[endMonth - 1]}`;
 }
 
-/** Chronological order; events with only a month go to the end of that month, undated ones last. */
-export const sortEvents = (events: CalendarEvent[], season: number) => {
-  const key = (e: CalendarEvent) => e.start ?? `${season}-${String(e.month ?? 12).padStart(2, "0")}-32`;
+/** Chronological order; events with only a month go to the end of that month, undated ones last in their year. */
+export const sortEvents = (events: CalendarEvent[]) => {
+  const key = (e: CalendarEvent) => e.start ?? `${e.season}-${String(e.month ?? 12).padStart(2, "0")}-32`;
   return [...events].sort((a, b) => key(a).localeCompare(key(b)));
 };
 
@@ -38,5 +38,12 @@ export const todayInBarcelona = () => new Intl.DateTimeFormat("en-CA", { timeZon
 
 export const localized = (value: Record<Locale, string>, lang: Locale) => value[lang] || value.ca;
 
-/** Every calendar event, in chronological order. */
-export const loadEvents = async () => sortEvents(await (await getDb()).select().from(calendarEvent), calendar.season);
+/** Every calendar event of every year, in chronological order; read once per request. */
+export const loadEvents = cache(async () => sortEvents(await (await getDb()).select().from(calendarEvent)));
+
+/** The year the public sees: this year's calendar, or the latest earlier one until this year's is uploaded. */
+export function publicSeason(events: CalendarEvent[], today: string) {
+  const year = Number(today.slice(0, 4));
+  const uploaded = events.map((e) => e.season).filter((season) => season <= year);
+  return uploaded.length ? Math.max(...uploaded) : year;
+}

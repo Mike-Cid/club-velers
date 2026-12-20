@@ -208,6 +208,7 @@
   "contact": {
     "title": "Contact",
     "intro": "Write to us to become a member, to come flying or with any question.",
+    "glidersOnly": "We are a club for radio-controlled gliders only: no drone pilots, please.",
     "name": "Name",
     "email": "Email",
     "subject": "Subject",
@@ -273,6 +274,7 @@
     "calStart": "Start date",
     "calEnd": "Last day (if it lasts more than one)",
     "calMonth": "Month, if there is no day yet",
+    "calSeason": "Year",
     "calTime": "Time",
     "calPlace": "Place",
     "calTitle": "Title",

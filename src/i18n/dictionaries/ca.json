@@ -208,6 +208,7 @@
   "contact": {
     "title": "Contacte",
     "intro": "Escriu-nos per fer-te soci, per venir a volar o per qualsevol dubte.",
+    "glidersOnly": "Som un club exclusiu de velers de radiocontrol: abstenir-se pilots de drons.",
     "name": "Nom",
     "email": "Correu electrònic",
     "subject": "Assumpte",
@@ -273,6 +274,7 @@
     "calStart": "Dia d'inici",
     "calEnd": "Últim dia (si en dura més d'un)",
     "calMonth": "Mes, si encara no hi ha dia",
+    "calSeason": "Any",
     "calTime": "Hora",
     "calPlace": "Lloc",
     "calTitle": "Títol",
