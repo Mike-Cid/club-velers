@@ -19,6 +19,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         <div className="wrap page-head">
           <h1 className="page-title">{t.title}</h1>
           <p>{t.intro}</p>
+          <p className="gliders-only">{t.glidersOnly}</p>
         </div>
       </div>
       <section className="section">
