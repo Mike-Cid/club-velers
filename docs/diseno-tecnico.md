@@ -46,6 +46,8 @@ Los vídeos no se cargan hasta que se pulsa reproducir.
 
 Fuente: estación Weathercloud `0931380607` (`WIND_SOURCE_URL`), la misma que usaba el módulo PHP de Joomla. Regla de zona copiada del módulo: viento de 200–260° → Xiprers, de 90–155° → Pedrera, otra dirección → no se vuela (solo depende de la dirección, no de la velocidad).
 
+Medias: la estación publica cada ~10 min. Al arrancar el servidor, `src/instrumentation.ts` lanza un recolector (`src/lib/wind-history.ts`) que consulta la estación justo después de cada actualización prevista (si aún no ha llegado, reintenta cada minuto) y guarda en la tabla `wind_reading` el promedio de 10 min de la propia estación (`wspdavg`, `wdiravg`), una sola vez por actualización (la clave es la hora de la lectura). El parte muestra la media de las 3 últimas lecturas (≈30 min) y de las 6 últimas (≈1 h); la dirección se promedia como vectores. Las lecturas de antes de un hueco no cuentan. Necesita un servidor siempre encendido (plan de pago de Render).
+
 La previsión de 7 días (de 10 a 20 h, cada 2 h) sale de Open-Meteo para la carena de Collserola (41,41 N, 2,115 E), se guarda en caché una hora y se pinta con los mismos colores Beaufort. En la fila «On es vola» se aplica la misma regla de zonas. Sustituye al widget de Windguru, que no permitía adaptarlo al estilo de la web. El mapa de Windy no es interactivo para que no robe el scroll.
 
 El color de la web sigue la escala de Beaufort del viento en ese momento:

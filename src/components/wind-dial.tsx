@@ -1,8 +1,15 @@
 import { ZONES } from "@/lib/zones";
+import type { WindAverages } from "@/lib/wind-history";
 
 const TICKS = Array.from({ length: 36 }, (_, i) => i * 10);
 
-type Props = { degrees: number | null; speedLabel: string; label: string; cardinals: Record<string, string> };
+type Props = { degrees: number | null; averages?: WindAverages; speedLabel: string; label: string; cardinals: Record<string, string> };
+
+/** Small inward arrows just outside the ring, one per average, stacked so that equal directions stay readable. */
+const AVERAGE_MARKERS = [
+  { key: "last3", path: "M200 11 L208 -3 L192 -3 Z" },
+  { key: "last6", path: "M200 -5 L208 -19 L192 -19 Z" },
+] as const;
 
 /** Rounded so server and browser print the same attribute (float math differs in the last digits). */
 const round = (value: number) => Math.round(value * 100) / 100;
@@ -27,10 +34,11 @@ function tickLength(angle: number) {
   return 7;
 }
 
-/** Wind rose; the needle points to where the wind comes from, over the shaded sectors where the club flies. */
-export function WindDial({ degrees, speedLabel, label, cardinals }: Props) {
+/** Wind rose; the needle points to where the wind comes from, over the shaded sectors where the club flies.
+ * The small coloured arrows outside the ring mark the 30-minute and 1-hour averages. */
+export function WindDial({ degrees, averages, speedLabel, label, cardinals }: Props) {
   return (
-    <svg className="dial" viewBox="0 0 400 400" role="img" aria-label={label}>
+    <svg className="dial" viewBox="-24 -24 448 448" role="img" aria-label={label}>
       <g fill="currentColor">
         {ZONES.map(({ name, from, to }) => {
           const [x, y] = point((from + to) / 2, 122);
@@ -63,6 +71,14 @@ export function WindDial({ degrees, speedLabel, label, cardinals }: Props) {
           <text x="80" y="92">{cardinals.NW}</text>
         </g>
       </g>
+      {AVERAGE_MARKERS.map(({ key, path }) => {
+        const average = averages?.[key];
+        return average && (
+          <g key={key} className={`needle avg-${key}`} style={{ transform: `rotate(${average.degrees}deg)` }}>
+            <path d={path} fill="currentColor" />
+          </g>
+        );
+      })}
       {degrees !== null && (
         <g className="needle" style={{ transform: `rotate(${degrees}deg)` }}>
           <path d="M200 22 L214 70 L200 62 L186 70 Z" fill="currentColor" />

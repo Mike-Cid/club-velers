@@ -1,6 +1,8 @@
 import "server-only";
 import { bandForForce, beaufortForce, cardinalFor, type Band, type Cardinal } from "./beaufort";
 import { zoneForDirection } from "./zones";
+import { fetchStationStats } from "./station";
+import { loadAverages, type WindAverages } from "./wind-history";
 
 export type WindReading = {
   degrees: number;
@@ -12,25 +14,14 @@ export type WindReading = {
   zone: string | null;
   force: number;
   band: Band;
-};
-
-/** Weathercloud "device stats": each `*_current` value is [unix time, value]. */
-type StationStats = {
-  last_update?: number;
-  wdir_current?: [number, number];
-  wspd_current?: [number, number];
-  temp_current?: [number, number];
+  /** Averages of the last 3 and 6 station updates, shown instead of the instant values in the bulletin table. */
+  averages: WindAverages;
 };
 
 export async function fetchWind(): Promise<WindReading | null> {
   try {
-    const response = await fetch(process.env.WIND_SOURCE_URL, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(8000),
-      headers: { accept: "application/json", "x-requested-with": "XMLHttpRequest" },
-    });
-    if (!response.ok) return null;
-    const stats = (await response.json()) as StationStats;
+    const [stats, averages] = await Promise.all([fetchStationStats(), loadAverages()]);
+    if (!stats) return null;
     const degrees = stats.wdir_current?.[1];
     const speed = stats.wspd_current?.[1];
     if (typeof degrees !== "number" || typeof speed !== "number") return null;
@@ -45,6 +36,7 @@ export async function fetchWind(): Promise<WindReading | null> {
       zone: zoneForDirection(degrees),
       force,
       band: bandForForce(force),
+      averages,
     };
   } catch {
     return null;

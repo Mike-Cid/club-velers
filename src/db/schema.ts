@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, index } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, real, index } from "drizzle-orm/sqlite-core";
 import type { Locale } from "@/i18n/config";
 
 const timestamp = (name: string) => integer(name, { mode: "timestamp_ms" });
@@ -138,4 +138,12 @@ export const calendarEvent = sqliteTable("calendar_event", {
   place: text("place"),
   title: text("title", { mode: "json" }).$type<Record<Locale, string>>().notNull(),
   detail: text("detail", { mode: "json" }).$type<Record<Locale, string>>(),
+});
+
+/** One row per station update (about every 10 minutes): its own 10-minute average wind. */
+export const windReading = sqliteTable("wind_reading", {
+  /** Unix time (seconds) the station took the reading; repeated polls of the same update are ignored. */
+  epoch: integer("epoch").primaryKey(),
+  degrees: integer("degrees").notNull(),
+  metresPerSecond: real("metres_per_second").notNull(),
 });

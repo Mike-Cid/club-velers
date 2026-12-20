@@ -9,6 +9,12 @@ import type { WindReading } from "@/lib/wind";
 import { seedWind, useWind } from "./wind-store";
 import { WindDial } from "./wind-dial";
 
+/** Rows of the bulletin table; their `avg-*` class gives each average the colour of its arrow on the dial. */
+const AVERAGES = [
+  { key: "last3", label: "averageLast3" },
+  { key: "last6", label: "averageLast6" },
+] as const;
+
 type Props = { lang: Locale; initial: WindReading | null; now: string; t: Dictionary["wind"]; moreInfoHref: string };
 
 function verdictFor(wind: WindReading | null | undefined, t: Dictionary["wind"]) {
@@ -60,14 +66,24 @@ export function WindBulletin({ lang, initial, now, t, moreInfoHref }: Props) {
               </p>
               <table className="obs">
                 <thead>
-                  <tr><th scope="col">{t.speed}</th><th scope="col">{t.direction}</th><th scope="col">{t.temperature}</th></tr>
+                  <tr><th scope="col">{t.average}</th><th scope="col">{t.speed}</th><th scope="col">{t.direction}</th><th scope="col">{t.temperature}</th></tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>{number(wind.metresPerSecond)}<small>m/s</small></td>
-                    <td>{wind.degrees}°<small>{t.cardinalsShort[wind.cardinal]}</small></td>
-                    <td>{wind.temperature === null ? "—" : <>{number(wind.temperature)}<small>°C</small></>}</td>
-                  </tr>
+                  {AVERAGES.map(({ key, label }, i) => {
+                    const average = wind.averages[key];
+                    return (
+                      <tr key={key} className={`avg-${key}`}>
+                        <th scope="row">{t[label]}</th>
+                        <td>{average ? <>{number(average.metresPerSecond)}<small>m/s</small></> : "—"}</td>
+                        <td>{average ? <>{average.degrees}°<small>{t.cardinalsShort[average.cardinal]}</small></> : "—"}</td>
+                        {i === 0 && (
+                          <td className="temp" rowSpan={AVERAGES.length}>
+                            {wind.temperature === null ? "—" : <>{number(wind.temperature)}<small>°C</small></>}
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
               <div className="sites">
@@ -88,6 +104,7 @@ export function WindBulletin({ lang, initial, now, t, moreInfoHref }: Props) {
         </div>
         <WindDial
           degrees={wind?.degrees ?? null}
+          averages={wind?.averages}
           speedLabel={wind ? wind.metresPerSecond.toFixed(1) : "—"} // always a decimal point on the dial, in every language
           label={wind ? format(t.dialLabel, { deg: wind.degrees, ms: number(wind.metresPerSecond) }) : t.verdictUnknown}
           cardinals={t.cardinalsShort}

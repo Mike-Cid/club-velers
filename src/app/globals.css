@@ -12,6 +12,9 @@ html[data-bft="fresc"] { --bft: #f3c43a; --pale: #fbf0cf; --ink: #2b1e00; }
 html[data-bft="fort"] { --bft: #ef7445; --pale: #fbe1d6; --ink: #2a0c00; }
 
 :root {
+  /* Wind averages (30 min, 1 h): readable on every Beaufort background. */
+  --avg3: #2d3aa8;
+  --avg6: #8a1240;
   --line: color-mix(in oklab, var(--ink) 22%, transparent);
   --wash: color-mix(in oklab, var(--ink) 9%, transparent);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -124,14 +127,18 @@ a.chip:hover, a.chip[aria-current="page"] { background: var(--ink); color: var(-
 .obs th { font-size: 13px; font-weight: 600; text-align: left; padding: 0 12px 6px 0; border-bottom: 1.5px solid var(--ink); }
 .obs td { font-size: clamp(28px, 3.2vw, 40px); font-weight: 750; font-stretch: 75%; padding: 8px 12px 0 0; white-space: nowrap; }
 .obs td small { font-size: max(14px, 0.5em); font-weight: 600; margin-left: 3px; }
+.obs tbody th { font-size: 13px; font-weight: 700; padding: 8px 12px 0 0; border-bottom: 0; white-space: nowrap; }
+.obs .temp { color: var(--ink); vertical-align: middle; }
+.avg-last3 { color: var(--avg3); }
+.avg-last6 { color: var(--avg6); }
 .sites { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
-.dial { width: 100%; max-width: 470px; justify-self: end; }
+.dial { width: 100%; max-width: 526px; justify-self: end; }
 .dial .needle { transform-origin: 200px 200px; transition: transform 1.2s var(--ease); }
 .bulletin-help { margin-top: 18px; max-width: 40ch; }
 .skeleton-line { display: block; height: 0.9em; border-radius: 8px; background: var(--wash); }
 @media (max-width: 900px) {
   .bulletin { grid-template-columns: 1fr; }
-  .dial { justify-self: center; max-width: 340px; }
+  .dial { justify-self: center; max-width: 380px; }
 }
 
 /* ---------- sections ---------- */
