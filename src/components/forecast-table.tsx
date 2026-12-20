@@ -1,15 +1,20 @@
-import { connection } from "next/server";
+"use client";
+
+import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cardinalFor } from "@/lib/beaufort";
-import { fetchForecast } from "@/lib/forecast";
+import { fetchForecast, type ForecastDay } from "@/lib/forecast";
 
 const SITE_INITIALS: Record<string, string> = { Xiprers: "X", Pedrera: "P" };
 
-/** Hour-by-hour wind for the coming week, coloured with the same Beaufort bands as the page. */
-export async function ForecastTable({ lang, t }: { lang: Locale; t: Dictionary["wind"] }) {
-  await connection();
-  const forecast = await fetchForecast();
+/** Hour-by-hour wind for the coming week, coloured with the same Beaufort bands as the page; loaded in the browser. */
+export function ForecastTable({ lang, t }: { lang: Locale; t: Dictionary["wind"] }) {
+  const [forecast, setForecast] = useState<ForecastDay[] | null>();
+  useEffect(() => {
+    fetchForecast().then(setForecast);
+  }, []);
+  if (forecast === undefined) return <div className="forecast" aria-busy="true" style={{ minHeight: 260 }} />;
   if (!forecast) return <p className="notice">{t.forecastError}</p>;
 
   // Drop the hours already gone today (Barcelona time), comparing "YYYY-MM-DDTHH" prefixes.

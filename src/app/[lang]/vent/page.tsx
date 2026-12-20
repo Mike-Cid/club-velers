@@ -32,9 +32,7 @@ export default async function WindPage({ params }: PageProps<"/[lang]/vent">) {
       <section className="section" aria-labelledby="forecast">
         <div className="wrap">
           <h2 id="forecast" className="section-title">{t.forecastTitle}</h2>
-          <Suspense fallback={<div className="forecast" aria-busy="true" style={{ minHeight: 260 }} />}>
-            <ForecastTable lang={lang} t={t} />
-          </Suspense>
+          <ForecastTable lang={lang} t={t} />
           <p style={{ margin: "40px 0 12px" }}>{t.forecastIntro}</p>
           {/* Only the timeline strip at the bottom takes input: the map itself stays fixed, so the wheel and touch scroll the page. */}
           <div className="embed-timeline-only">

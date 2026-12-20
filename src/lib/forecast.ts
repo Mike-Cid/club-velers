@@ -1,4 +1,3 @@
-import "server-only";
 import { bandForForce, beaufortForce, type Band } from "./beaufort";
 import { zoneForDirection } from "./zones";
 
@@ -26,7 +25,10 @@ type OpenMeteo = {
 
 const bandOf = (metresPerSecond: number) => bandForForce(beaufortForce(metresPerSecond));
 
-/** Seven-day hourly wind forecast from Open-Meteo, refreshed about once an hour. */
+/**
+ * Seven-day hourly wind forecast from Open-Meteo. Fetched by the visitor's browser: the free API limits requests per IP,
+ * and the server's IP on Render is shared with other services, so its quota runs out.
+ */
 export async function fetchForecast(): Promise<ForecastDay[] | null> {
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.search = new URLSearchParams({
@@ -38,8 +40,11 @@ export async function fetchForecast(): Promise<ForecastDay[] | null> {
     forecast_days: "7",
   }).toString();
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(8000), next: { revalidate: 3600 } });
-    if (!response.ok) return null;
+    const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) {
+      console.error("Forecast unavailable", response.status, await response.text());
+      return null;
+    }
     const { hourly } = (await response.json()) as OpenMeteo;
     const days = new Map<string, ForecastHour[]>();
     hourly.time.forEach((time, i) => {
@@ -54,7 +59,8 @@ export async function fetchForecast(): Promise<ForecastDay[] | null> {
       days.set(date, hours);
     });
     return [...days].map(([date, hours]) => ({ date, hours }));
-  } catch {
+  } catch (error) {
+    console.error("Forecast unavailable", error);
     return null;
   }
 }
