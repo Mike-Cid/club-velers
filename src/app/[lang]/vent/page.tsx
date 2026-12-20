@@ -24,7 +24,7 @@ export default async function WindPage({ params }: PageProps<"/[lang]/vent">) {
       <div className="sky">
         <div className="wrap">
           <Suspense fallback={<WindBulletinSkeleton t={t} />}>
-            <WindSection lang={lang} t={t} moreInfoHref="#forecast" />
+            <WindSection lang={lang} t={t} />
           </Suspense>
           <p style={{ paddingBottom: 40, maxWidth: "60ch" }}>{t.pageIntro}</p>
         </div>

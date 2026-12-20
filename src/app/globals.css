@@ -84,8 +84,6 @@ h2.section-title { font-size: clamp(40px, 5vw, 72px); font-weight: 850; font-str
 }
 a.chip { transition: background-color 0.3s, color 0.3s; }
 a.chip:hover, a.chip[aria-current="page"] { background: var(--ink); color: var(--bft); }
-.chip .dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ink); }
-.chip.on .dot { background: var(--ink); }
 
 /* ---------- header ---------- */
 .site-header { display: flex; align-items: center; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -128,7 +126,6 @@ a.chip:hover, a.chip[aria-current="page"] { background: var(--ink); color: var(-
 .obs td { font-size: clamp(28px, 3.2vw, 40px); font-weight: 750; font-stretch: 75%; padding: 8px 12px 0 0; white-space: nowrap; }
 .obs td small { font-size: max(14px, 0.5em); font-weight: 600; margin-left: 3px; }
 .obs tbody th { font-size: 13px; font-weight: 700; padding: 8px 12px 0 0; border-bottom: 0; white-space: nowrap; }
-.obs .temp { color: var(--ink); vertical-align: middle; }
 .avg-last3 { color: var(--avg3); }
 .avg-last6 { color: var(--avg6); }
 .sites { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }

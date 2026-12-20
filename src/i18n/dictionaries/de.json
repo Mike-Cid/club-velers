@@ -36,8 +36,6 @@
     "average": "Mittel",
     "averageLast3": "30 Min.",
     "averageLast6": "1 Std.",
-    "siteActive": "{site} · es wird geflogen",
-    "moreInfo": "Mehr Daten",
     "dialLabel": "Windrose: Wind aus {deg} Grad, {ms} Meter pro Sekunde",
     "pageTitle": "Wind in Collserola",
     "pageIntro": "Live-Daten der Wetterstation des Observatori Fabra.",

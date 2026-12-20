@@ -140,10 +140,11 @@ export const calendarEvent = sqliteTable("calendar_event", {
   detail: text("detail", { mode: "json" }).$type<Record<Locale, string>>(),
 });
 
-/** One row per station update (about every 10 minutes): its own 10-minute average wind. */
+/** One row per station update (about every 10 minutes): its own 10-minute average wind and the temperature. */
 export const windReading = sqliteTable("wind_reading", {
   /** Unix time (seconds) the station took the reading; repeated polls of the same update are ignored. */
   epoch: integer("epoch").primaryKey(),
   degrees: integer("degrees").notNull(),
   metresPerSecond: real("metres_per_second").notNull(),
+  temperature: real("temperature"),
 });

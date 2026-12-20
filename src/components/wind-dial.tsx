@@ -27,6 +27,19 @@ function sector(from: number, to: number) {
   return `M200 200 L${x1} ${y1} A186 186 0 ${to - from > 180 ? 1 : 0} 1 ${x2} ${y2} Z`;
 }
 
+/** How close (degrees) the needle's line may come to a site name before the name moves, and how far it moves. */
+const LABEL_CLEARANCE = 18;
+const LABEL_SHIFT = 20;
+
+/** Angle of a site name: the middle of its sector, or moved aside within it when the needle's line would cross it. */
+function labelAngle(from: number, to: number, needle: number | null) {
+  const middle = (from + to) / 2;
+  if (needle === null) return middle;
+  const offset = ((needle - middle + 540) % 360) - 180; // signed, -180..180
+  if (Math.abs(offset) >= LABEL_CLEARANCE) return middle;
+  return offset > 0 ? middle - LABEL_SHIFT : middle + LABEL_SHIFT;
+}
+
 /** Longest ticks on the cardinals, medium every 30°, short every 10°. */
 function tickLength(angle: number) {
   if (angle % 90 === 0) return 18;
@@ -41,7 +54,7 @@ export function WindDial({ degrees, averages, speedLabel, label, cardinals }: Pr
     <svg className="dial" viewBox="-24 -24 448 448" role="img" aria-label={label}>
       <g fill="currentColor">
         {ZONES.map(({ name, from, to }) => {
-          const [x, y] = point((from + to) / 2, 122);
+          const [x, y] = point(labelAngle(from, to, degrees), 122);
           return (
             <g key={name}>
               <path d={sector(from, to)} fillOpacity=".14" />
@@ -51,7 +64,7 @@ export function WindDial({ degrees, averages, speedLabel, label, cardinals }: Pr
         })}
       </g>
       <circle cx="200" cy="200" r="186" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" strokeOpacity=".25" />
+      <circle cx="200" cy="200" r="138" fill="none" stroke="currentColor" strokeOpacity=".25" />
       <g stroke="currentColor">
         {TICKS.map((angle) => {
           const [x1, y1] = point(angle, 186);
@@ -60,10 +73,11 @@ export function WindDial({ degrees, averages, speedLabel, label, cardinals }: Pr
         })}
       </g>
       <g fontWeight="800" fontSize="20" textAnchor="middle" fill="currentColor">
-        <text x="200" y="44">{cardinals.N}</text>
-        <text x="362" y="207">{cardinals.E}</text>
-        <text x="200" y="372">{cardinals.S}</text>
-        <text x="38" y="207">{cardinals.W}</text>
+        {/* Between the cardinal ticks and the inner circle, clear of both. */}
+        <text x="200" y="51">{cardinals.N}</text>
+        <text x="354" y="207">{cardinals.E}</text>
+        <text x="200" y="363">{cardinals.S}</text>
+        <text x="46" y="207">{cardinals.W}</text>
         <g fontSize="14" fontWeight="600">
           <text x="320" y="92">{cardinals.NE}</text>
           <text x="320" y="320">{cardinals.SE}</text>

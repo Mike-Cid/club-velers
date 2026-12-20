@@ -36,8 +36,6 @@
     "average": "Mitjana",
     "averageLast3": "30 min",
     "averageLast6": "1 h",
-    "siteActive": "{site} · es vola",
-    "moreInfo": "Més dades",
     "dialLabel": "Rosa dels vents: vent de {deg} graus, {ms} metres per segon",
     "pageTitle": "Vent a Collserola",
     "pageIntro": "Dades en directe de l’estació de l’Observatori Fabra.",

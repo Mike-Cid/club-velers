@@ -1,0 +1,1 @@
+ALTER TABLE `wind_reading` ADD `temperature` real;

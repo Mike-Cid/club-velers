@@ -5,7 +5,7 @@ import { getDb } from "./db";
 import { cardinalFor, type Cardinal } from "./beaufort";
 import { fetchStationStats, type StationStats } from "./station";
 
-export type WindAverage = { degrees: number; cardinal: Cardinal; metresPerSecond: number };
+export type WindAverage = { degrees: number; cardinal: Cardinal; metresPerSecond: number; temperature: number | null };
 export type WindAverages = { last3: WindAverage | null; last6: WindAverage | null };
 
 /** The station publishes about every 10 minutes. */
@@ -16,24 +16,32 @@ const RETRY_MS = 60_000;
 /** Polling a little after the expected update gives the station time to publish it. */
 const MARGIN_MS = 30_000;
 
-/** Stores the station's 10-minute average once per update: the epoch is the key, so repeats are ignored. */
+/** Stores the station's 10-minute average wind and the temperature once per update: the epoch is the key, so repeats are ignored. */
 async function recordReading(stats: StationStats) {
   const [epoch, metresPerSecond] = stats.wspdavg_current ?? [];
   const degrees = stats.wdiravg_current?.[1];
   if (typeof epoch !== "number" || typeof metresPerSecond !== "number" || typeof degrees !== "number") return;
   const db = await getDb();
-  await db.insert(windReading).values({ epoch, degrees: Math.round(degrees), metresPerSecond }).onConflictDoNothing();
+  const temperature = stats.temp_current?.[1] ?? null;
+  await db.insert(windReading).values({ epoch, degrees: Math.round(degrees), metresPerSecond, temperature }).onConflictDoNothing();
 }
 
-/** Mean speed, and mean direction as the average of unit vectors (so 350° and 10° give 0°, not 180°). */
-function average(readings: { degrees: number; metresPerSecond: number }[]): WindAverage | null {
+/** Mean speed and temperature, and mean direction as the average of unit vectors (so 350° and 10° give 0°, not 180°). */
+function average(readings: { degrees: number; metresPerSecond: number; temperature: number | null }[]): WindAverage | null {
   if (readings.length === 0) return null;
   const radians = readings.map(({ degrees }) => (degrees * Math.PI) / 180);
   const east = radians.reduce((sum, r) => sum + Math.sin(r), 0);
   const north = radians.reduce((sum, r) => sum + Math.cos(r), 0);
   const degrees = (Math.round((Math.atan2(east, north) * 180) / Math.PI) + 360) % 360;
-  const speed = readings.reduce((sum, { metresPerSecond }) => sum + metresPerSecond, 0) / readings.length;
-  return { degrees, cardinal: cardinalFor(degrees), metresPerSecond: Math.round(speed * 10) / 10 };
+  const mean = (values: number[]) => Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 10) / 10;
+  // Readings stored before the temperature was recorded have none.
+  const temperatures = readings.flatMap(({ temperature }) => (temperature === null ? [] : [temperature]));
+  return {
+    degrees,
+    cardinal: cardinalFor(degrees),
+    metresPerSecond: mean(readings.map(({ metresPerSecond }) => metresPerSecond)),
+    temperature: temperatures.length ? mean(temperatures) : null,
+  };
 }
 
 /** Averages of the last 3 and 6 stored readings (about 30 minutes and 1 hour); null when there are none. */

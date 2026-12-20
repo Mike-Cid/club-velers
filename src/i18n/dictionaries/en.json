@@ -36,8 +36,6 @@
     "average": "Average",
     "averageLast3": "30 min",
     "averageLast6": "1 h",
-    "siteActive": "{site} · flying",
-    "moreInfo": "More data",
     "dialLabel": "Wind rose: wind from {deg} degrees, {ms} metres per second",
     "pageTitle": "Wind at Collserola",
     "pageIntro": "Live data from the Fabra Observatory weather station.",

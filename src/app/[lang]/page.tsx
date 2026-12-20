@@ -40,7 +40,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <div className="sky">
         <div className="wrap">
           <Suspense fallback={<WindBulletinSkeleton t={dict.wind} />}>
-            <WindSection lang={lang} t={dict.wind} moreInfoHref={`/${lang}/vent#forecast`} />
+            <WindSection lang={lang} t={dict.wind} />
           </Suspense>
         </div>
       </div>

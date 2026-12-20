@@ -36,8 +36,6 @@
     "average": "Media",
     "averageLast3": "30 min",
     "averageLast6": "1 h",
-    "siteActive": "{site} · se vuela",
-    "moreInfo": "Más datos",
     "dialLabel": "Rosa de los vientos: viento de {deg} grados, {ms} metros por segundo",
     "pageTitle": "Viento en Collserola",
     "pageIntro": "Datos en directo de la estación del Observatori Fabra.",

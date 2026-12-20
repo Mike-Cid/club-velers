@@ -8,13 +8,12 @@ export type WindReading = {
   degrees: number;
   cardinal: Cardinal;
   metresPerSecond: number;
-  temperature: number | null;
   minutesAgo: number | null;
   /** Flying site in use right now ("Xiprers", "Pedrera"), or null when nobody flies. */
   zone: string | null;
   force: number;
   band: Band;
-  /** Averages of the last 3 and 6 station updates, shown instead of the instant values in the bulletin table. */
+  /** Averages of the last 3 and 6 station updates (wind and temperature), shown in the bulletin table. */
   averages: WindAverages;
 };
 
@@ -31,7 +30,6 @@ export async function fetchWind(): Promise<WindReading | null> {
       degrees: Math.round(degrees),
       cardinal: cardinalFor(degrees),
       metresPerSecond: Math.round(speed * 10) / 10,
-      temperature: stats.temp_current?.[1] ?? null,
       minutesAgo: stats.last_update ? Math.max(0, Math.floor((Date.now() / 1000 - stats.last_update) / 60)) : null,
       zone: zoneForDirection(degrees),
       force,

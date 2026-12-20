@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -15,7 +14,7 @@ const AVERAGES = [
   { key: "last6", label: "averageLast6" },
 ] as const;
 
-type Props = { lang: Locale; initial: WindReading | null; now: string; t: Dictionary["wind"]; moreInfoHref: string };
+type Props = { lang: Locale; initial: WindReading | null; now: string; t: Dictionary["wind"] };
 
 function verdictFor(wind: WindReading | null | undefined, t: Dictionary["wind"]) {
   if (!wind) return t.verdictUnknown;
@@ -23,26 +22,8 @@ function verdictFor(wind: WindReading | null | undefined, t: Dictionary["wind"])
   return t.verdictNoFly;
 }
 
-/**
- * Smooth-scrolls to the "#id" part of `href` when that element is on this page; false when it is not.
- * Done by hand because Next.js turns smooth scrolling off while it navigates.
- */
-function scrollToTarget(href: string) {
-  const id = href.split("#")[1];
-  const target = id ? document.getElementById(id) : null;
-  if (!target) return false;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-  history.replaceState(null, "", `#${id}`);
-  return true;
-}
-
-export function WindBulletin({ lang, initial, now, t, moreInfoHref }: Props) {
+export function WindBulletin({ lang, initial, now, t }: Props) {
   useEffect(() => seedWind(initial), [initial]);
-  // Arriving from the home page link (scroll={false}): glide down to the section instead of jumping.
-  useEffect(() => {
-    if (window.location.hash && moreInfoHref.endsWith(window.location.hash)) scrollToTarget(moreInfoHref);
-  }, [moreInfoHref]);
   const wind = useWind(initial);
   const number = (value: number) => value.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const date = new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(new Date(now));
@@ -69,34 +50,19 @@ export function WindBulletin({ lang, initial, now, t, moreInfoHref }: Props) {
                   <tr><th scope="col">{t.average}</th><th scope="col">{t.speed}</th><th scope="col">{t.direction}</th><th scope="col">{t.temperature}</th></tr>
                 </thead>
                 <tbody>
-                  {AVERAGES.map(({ key, label }, i) => {
+                  {AVERAGES.map(({ key, label }) => {
                     const average = wind.averages[key];
                     return (
                       <tr key={key} className={`avg-${key}`}>
                         <th scope="row">{t[label]}</th>
                         <td>{average ? <>{number(average.metresPerSecond)}<small>m/s</small></> : "—"}</td>
                         <td>{average ? <>{average.degrees}°<small>{t.cardinalsShort[average.cardinal]}</small></> : "—"}</td>
-                        {i === 0 && (
-                          <td className="temp" rowSpan={AVERAGES.length}>
-                            {wind.temperature === null ? "—" : <>{number(wind.temperature)}<small>°C</small></>}
-                          </td>
-                        )}
+                        <td>{average?.temperature == null ? "—" : <>{number(average.temperature)}<small>°C</small></>}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
-              <div className="sites">
-                {wind.zone && (
-                  <span className="chip on">
-                    <span className="dot" aria-hidden="true" />
-                    {format(t.siteActive, { site: wind.zone })}
-                  </span>
-                )}
-                <Link className="chip" href={moreInfoHref} scroll={false} onClick={(e) => { if (scrollToTarget(moreInfoHref)) e.preventDefault(); }}>
-                  {t.moreInfo}
-                </Link>
-              </div>
             </>
           ) : (
             <p className="bulletin-help">{t.unknownHelp}</p>
